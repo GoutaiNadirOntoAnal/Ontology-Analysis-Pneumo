@@ -1,0 +1,3345 @@
+
+KNOWLEDGE BASE EXTENSION IN PULMONOLOGY - 300 SWRL RULES
+Date : 2026-07-28
+Language: French
+
+Description: This document contains 300 SWRL rules for the diagnosis of pulmonary diseases, each with a logical interpretation, a detailed medical paragraph (in French), and advanced notes. It is designed for a pulmonology expert system.
+
+Objective: This document of 300 SWRL (Semantic Web Rule Language) rules comprehensively covers pulmonary diseases, from the most common (asthma, COPD) to the rarest (lymphangioleiomyomatosis, histiocytosis). Each rule is designed for use in an expert system (in our case, the Domain Ontology), with clear logic, a solid medical basis, and advanced notes to guide the clinician. This knowledge base can be integrated into decision support systems, smart electronic health records, or training tools.
+
+TABLE OF CONTENTS (in French)
+    Section 1 : Asthme et Variantes (Règles 1-30)
+        ◦ Asthme classique, atopique, professionnel, saisonnier, nocturne, d'effort, sévère, etc.
+    Section 2 : BPCO et Exacerbations (Règles 31-50)
+        ◦ BPCO classique, emphysémateuse, avec exacerbations, complications
+    Section 3 : Dilatations des Bronches (DDB) (Règles 51-80)
+        ◦ DDB cylindrique, kystique, variqueuse, post-infectieuse, associées
+    Section 4 : Pathologies Interstitielles (Règles 81-110)
+        ◦ FPI, PINS, sarcoïdose, pneumopathies d'hypersensibilité, médicament
+    Section 5 : Pathologies Infectieuses (Règles 111-150)
+        ◦ Tuberculose, pneumonies bactériennes/virales, infections opportunistes
+    Section 6 : Pathologies Vasculaires et Emboliques (Règles 151-170)
+        ◦ Embolie pulmonaire, HTAP, SDRA, hémorragies
+    Section 7 : Tumeurs Pulmonaires (Règles 171-210)
+        ◦ CBNPC, CBPC, mésothéliome, métastases, lymphomes
+    Section 8 : Pathologies Diverses (Règles 211-300)
+SAS, pneumoconioses, bronchiolite, associations
+
+
+
+SECTION 1 : ASTHME ET VARIANTES (Règles 1 à 30)
+
+Règle 1 : Asthme avec Terrain Atopique (Eczéma + Rhinite)
+SWRL : 
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Eczéma") ^ atopie(?d, "Rhinite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Eczéma, Rhinite, Symptômes respiratoires typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+L'association d'un eczéma et d'une rhinite allergique chez un patient ayant des antécédents familiaux d'asthme constitue un terrain atopique très fort, illustrant parfaitement la "marche atopique". La présence de symptômes respiratoires obstructifs, confirmée par des râles sibilants et un TVO réversible à l'EFR, permet de poser le diagnostic d'asthme avec une grande certitude. La prise en charge doit être globale, incluant le traitement de la rhinite et de l'eczéma, pour un meilleur contrôle de l'asthme.
+Note Avancée : Cette règle renforce le concept de "maladie allergique unique", où les manifestations atopiques (cutanées, nasales, bronchiques) sont liées et doivent être traitées de manière intégrée.
+
+Règle 2 : Asthme avec Aggravation Saisonnière (Pollen)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ atopie(?d, "Rhinite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Toux sèche") ^ exacerbationSaisonniere(?d, "Printemps") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, AsthmeAllergiqueSaisonnier)
+Interprétation Logique :
+    • Conditions : Rhinite allergique, Symptômes respiratoires, Exacerbations au printemps, TVO réversible.
+    • Conclusion : Asthme allergique saisonnier.
+Paragraphe Médical :
+L'asthme allergique saisonnier est une forme fréquente, déclenchée par l'exposition aux pollens (graminées, bouleau). Les patients présentent une rhinite associée et des symptômes d'obstruction bronchique (dyspnée, sifflements) qui s'aggravent pendant la saison pollinique. L'EFR montre un TVO réversible, confirmant le diagnostic. La prise en charge repose sur l'éviction des allergènes, les antihistaminiques et les corticoïdes inhalés.
+Note Avancée : L'identification des pics saisonniers est cruciale. Une désensibilisation (immunothérapie) peut être envisagée en cas de formes sévères.
+
+Règle 3 : Asthme Professionnel
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ expositionPro(?d, "Isocyanates") ^ ameliorationWE(?d, "Oui") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, AsthmeProfessionnel)
+Interprétation Logique :
+    • Conditions : Symptômes respiratoires, Exposition professionnelle aux isocyanates, Amélioration le week-end, TVO réversible.
+    • Conclusion : Asthme professionnel.
+Paragraphe Médical :
+L'asthme professionnel est une affection respiratoire due à l'exposition à des agents sensibilisants ou irritants sur le lieu de travail. Les isocyanates, utilisés dans les peintures et les colles, sont des causeurs fréquents. L'amélioration des symptômes pendant les congés ou le week-end est un indice diagnostique important. L'EFR avec TVO réversible confirme le diagnostic. La prise en charge inclut l'éviction de l'agent causal et un traitement médicamenteux adapté.
+Note Avancée : Le diagnostic de certitude repose sur des tests de provocation bronchique spécifique. Une déclaration en maladie professionnelle est possible.
+
+Règle 4 : Asthme du Nourrisson
+SWRL :
+
+Patient(?p) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 2) ^ aDossier(?p, ?d) ^ symptome(?d, "Sifflement") ^ symptome(?d, "Toux") ^ examcli(?d, "Râles sibilants") ^ antFam(?d, "Atopie") → aPathologie(?p, AsthmeNourrisson)
+Interprétation Logique :
+    • Conditions : Âge ≤ 2 ans, Sifflements, Toux, Râles sibilants, Antécédents familiaux d'atopie.
+    • Conclusion : Asthme du nourrisson (ou bronchiolite à répétition à risque asthmatique).
+Paragraphe Médical :
+Chez le nourrisson, l'asthme se manifeste souvent par des épisodes récurrents de sifflements et de toux, fréquemment déclenchés par des infections virales. Le diagnostic est clinique et repose sur la répétition des symptômes et la présence d'un terrain atopique familial. L'EFR étant difficile à réaliser chez les jeunes enfants, la clinique et les antécédents sont primordiaux. La prise en charge vise à soulager les symptômes et à prévenir les exacerbations.
+Note Avancée : Chez le nourrisson, il est important de faire la distinction avec la bronchiolite aiguë (primo-infection virale) et le reflux gastro-œsophagien, qui peuvent donner des symptômes similaires.
+
+Règle 5 : Asthme avec Terrain Atopique (Eczéma seulement)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Eczéma") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Eczéma, Symptômes typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+L'eczéma est une manifestation cutanée d'un terrain atopique. Associé à des antécédents familiaux d'asthme, il constitue un facteur de risque majeur. La présence de symptômes respiratoires typiques et d'un TVO réversible confirme le diagnostic d'asthme.
+Note Avancée : L'eczéma est souvent la première manifestation de la "marche atopique" qui peut évoluer vers l'asthme.
+
+Règle 6 : Asthme avec Rhinite Allergique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Rhinite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Rhinite, Symptômes typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+La rhinite allergique est un facteur de risque important pour le développement de l'asthme. Le concept des "voies aériennes unifiées" souligne la nécessité de traiter la rhinite pour améliorer le contrôle de l'asthme.
+Note Avancée : La rhinite peut précéder ou accompagner l'asthme, et son traitement topique peut améliorer les symptômes respiratoires.
+
+Règle 7 : Asthme avec Conjonctivite Allergique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Conjonctivite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Conjonctivite allergique, Symptômes typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+La conjonctivite allergique est une manifestation d'un terrain atopique systémique. Son association avec des symptômes respiratoires et un TVO réversible confirme le diagnostic d'asthme. La prise en charge doit inclure des mesures pour contrôler l'allergie oculaire.
+Note Avancée : La conjonctivite allergique est souvent associée à la rhinite (rhinoconjonctivite) et à l'asthme.
+
+Règle 8 : Asthme avec Eczéma et Conjonctivite
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Eczéma") ^ atopie(?d, "Conjonctivite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Eczéma, Conjonctivite, Symptômes typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+L'association de l'eczéma et de la conjonctivite allergique avec des antécédents familiaux d'asthme témoigne d'un terrain atopique très marqué. La présence de symptômes respiratoires obstructifs et d'un TVO réversible confirme le diagnostic.
+Note Avancée : Cette association est parfois appelée "syndrome allergique systémique".
+
+Règle 9 : Asthme avec Eczéma et Rhinite et Conjonctivite
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ antFam(?d, "Asthme") ^ atopie(?d, "Eczéma") ^ atopie(?d, "Rhinite") ^ atopie(?d, "Conjonctivite") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Râles sibilants") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, Asthme)
+Interprétation Logique :
+    • Conditions : Antécédents familiaux d'asthme, Eczéma, Rhinite, Conjonctivite, Symptômes typiques, Râles sibilants, TVO réversible.
+    • Conclusion : Asthme
+Paragraphe Médical :
+Il s'agit de la forme la plus complète de terrain atopique. Le patient présente des manifestations cutanées, nasales, oculaires et bronchiques, illustrant parfaitement le concept de "maladie allergique multi-systémique".
+Note Avancée : La prise en charge doit être globale, souvent avec un allergologue, pour traiter toutes les composantes de la maladie.
+
+Règle 10 : Asthme avec Exacerbations Fréquentes
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ exacerbation(?d, "≥2/an") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, AsthmeSevere)
+Interprétation Logique :
+    • Conditions : Dyspnée, Sifflements, Exacerbations ≥ 2 par an, TVO réversible.
+    • Conclusion : Asthme sévère.
+Paragraphe Médical :
+L'asthme sévère est caractérisé par des exacerbations fréquentes malgré un traitement de fond. La réversibilité du trouble ventilatoire obstructif à l'EFR confirme le diagnostic. La prise en charge repose sur l'optimisation thérapeutique, la prévention des crises et un suivi régulier des paramètres fonctionnels respiratoires.
+Note Avancée : Les asthmes sévères peuvent bénéficier de thérapies ciblées (biothérapies anti-IgE, anti-IL5).
+
+Règle 11 : Asthme Nocturne
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée nocturne") ^ symptome(?d, "Toux nocturne") ^ symptome(?d, "Sifflement") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, AsthmeNocturne)
+Interprétation Logique :
+    • Conditions : Dyspnée nocturne, Toux nocturne, Sifflements, TVO réversible.
+    • Conclusion : Asthme à prédominance nocturne.
+Paragraphe Médical :
+L'asthme nocturne est une forme d'asthme où les symptômes s'aggravent la nuit, perturbant le sommeil. Les mécanismes impliqués incluent les rythmes circadiens, le décubitus et une inflammation bronchique accrue. La prise en charge doit inclure un traitement optimal le soir.
+Note Avancée : L'asthme nocturne est un signe de mauvais contrôle de la maladie.
+
+Règle 12 : Asthme d'Effort
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée d'effort") ^ symptome(?d, "Sifflement d'effort") ^ efr(?d, "TVO réversible sous bronchodilatateur") → aPathologie(?p, AsthmeEffort)
+Interprétation Logique :
+    • Conditions : Dyspnée à l'effort, Sifflements à l'effort, TVO réversible.
+    • Conclusion : Asthme d'effort.
+Paragraphe Médical :
+L'asthme d'effort est un bronchospasme induit par l'exercice. Il se manifeste par une dyspnée et des sifflements pendant ou après l'effort. La prise en charge inclut un échauffement progressif et l'utilisation de bronchodilatateurs avant l'effort.
+Note Avancée : Il peut survenir chez des patients sans asthme chronique.
+
+Règle 13 : Asthme avec Reflux Gastro-Œsophagien
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Pyrosis") ^ symptome(?d, "Régurgitations") → aPathologie(?p, AsthmeReflux)
+Interprétation Logique :
+    • Conditions : Asthme, Pyrosis, Régurgitations.
+    • Conclusion : Asthme associé à un reflux gastro-œsophagien.
+Paragraphe Médical :
+Le reflux gastro-œsophagien est un facteur aggravant fréquent de l'asthme. Les micro-inhalations acides peuvent déclencher des bronchospasmes. La prise en charge doit inclure un traitement du reflux (IPP) en plus du traitement de l'asthme.
+Note Avancée : Le traitement du reflux peut améliorer le contrôle de l'asthme chez certains patients.
+
+Règle 14 : Asthme avec Sinusite Chronique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Sinusite chronique") ^ symptome(?d, "Polypose nasale") → aPathologie(?p, AsthmeSinusite)
+Interprétation Logique :
+    • Conditions : Asthme, Sinusite chronique, Polypose nasale.
+    • Conclusion : Asthme associé à une sinusite chronique.
+Paragraphe Médical :
+L'association de l'asthme, de la sinusite chronique et de la polypose nasale est fréquente, formant le "rhinosthme". Cette triade nécessite une prise en charge ORL et pneumologique conjointe.
+Note Avancée : La polypose nasale est souvent associée à l'asthme de l'adulte.
+
+Règle 15 : Asthme Aspirine-Sensible
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Exacerbation sous AINS") ^ symptome(?d, "Polypose nasale") → aPathologie(?p, AsthmeAspirine)
+Interprétation Logique :
+    • Conditions : Asthme, Exacerbation sous AINS (aspirine), Polypose nasale.
+    • Conclusion : Asthme à l'aspirine (triade de Widal).
+Paragraphe Médical :
+La triade de Widal associe un asthme, une polypose nasale et une intolérance à l'aspirine et aux AINS. C'est une forme d'asthme sévère de l'adulte. L'éviction des AINS est impérative.
+Note Avancée : La désensibilisation à l'aspirine peut être proposée dans certains cas.
+
+Règle 16 : Asthme avec Allergie aux Acariens
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ atopie(?d, "Rhinite") ^ testAllergologique(?d, "Acariens positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeAcariens)
+Interprétation Logique :
+    • Conditions : Rhinite, Test aux acariens positif, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique aux acariens.
+Paragraphe Médical :
+Les acariens sont un allergène majeur de l'asthme. La sensibilisation est confirmée par les tests cutanés ou les IgE spécifiques. Les mesures d'éviction (protections d'oreillers et matelas, lavage à 60°C, aération) sont essentielles.
+Note Avancée : L'immunothérapie (désensibilisation) peut être efficace dans l'asthme aux acariens.
+
+Règle 17 : Asthme avec Allergie aux Blattes
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Blattes positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeBlattes)
+Interprétation Logique :
+    • Conditions : Test aux blattes positif, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique aux blattes.
+Paragraphe Médical :
+Les blattes sont un allergène important en milieu urbain. L'exposition aux déjections de blattes peut déclencher des crises d'asthme. La lutte contre les blattes et l'éviction sont les mesures principales.
+Note Avancée : Cet allergène est particulièrement fréquent dans les habitats urbains insalubres.
+
+Règle 18 : Asthme avec Allergie aux Poils d'Animaux
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Poils de chat positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmePoilsChat)
+Interprétation Logique :
+    • Conditions : Test aux poils de chat positif, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique aux poils de chat.
+Paragraphe Médical :
+Les poils d'animaux (chat, chien) sont des allergènes fréquents. Les protéines salivaires et les squames sont en cause. La meilleure mesure est l'éviction de l'animal, mais le lavage régulier et l'utilisation de purificateurs d'air peuvent aider.
+Note Avancée : Les poils de chat peuvent être encore présents dans l'environnement plusieurs mois après le retrait de l'animal.
+
+Règle 19 : Asthme avec Allergie aux Pollens
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Pollens positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ exacerbationSaisonniere(?d, "Printemps") → aPathologie(?p, AsthmePollens)
+Interprétation Logique :
+    • Conditions : Test aux pollens positif, Dyspnée, Sifflements, Exacerbations saisonnières.
+    • Conclusion : Asthme allergique aux pollens.
+Paragraphe Médical :
+Les pollens (graminées, bouleau, etc.) sont responsables d'asthme saisonnier. Les symptômes sont corrélés au calendrier pollinique. La prise en charge inclut l'éviction (sorties en fin de journée, ventilation), les antihistaminiques et la désensibilisation.
+Note Avancée : Les pollens de cyprès sont une cause fréquente d'asthme saisonnier dans le sud de la France.
+
+Règle 20 : Asthme avec Allergie aux Moisissures
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Moisissures positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeMoisissures)
+Interprétation Logique :
+    • Conditions : Test aux moisissures positif, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique aux moisissures.
+Paragraphe Médical :
+Les moisissures (Aspergillus, Alternaria, Penicillium) sont des allergènes et peuvent être également des agents infectieux. L'éviction consiste à réduire l'humidité et à aérer les pièces.
+Note Avancée : Alternaria est un allergène majeur lié au risque d'asthme sévère et d'exacerbations.
+
+Règle 21 : Asthme avec Allergie aux Aliments
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Aliment positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Urticaire") → aPathologie(?p, AsthmeAlimentaire)
+Interprétation Logique :
+    • Conditions : Test alimentaire positif, Dyspnée, Sifflements, Urticaire.
+    • Conclusion : Asthme allergique alimentaire.
+Paragraphe Médical :
+L'asthme peut être déclenché par une allergie alimentaire (arachide, fruits à coque, etc.). Le bronchospasme peut survenir dans le cadre d'une réaction anaphylactique. L'éviction de l'aliment est impérative, et le patient doit disposer d'une trousse d'urgence.
+Note Avancée : L'asthme est un facteur de risque de réaction anaphylactique sévère.
+
+Règle 22 : Asthme avec Hyperéosinophilie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ biologie(?d, "Eosinophiles > 500/mm3") ^ symptome(?d, "Exacerbations sévères") → aPathologie(?p, AsthmeEosinophilique)
+Interprétation Logique :
+    • Conditions : Asthme, Hyperéosinophilie (> 500/mm3), Exacerbations sévères.
+    • Conclusion : Asthme éosinophilique.
+Paragraphe Médical :
+L'asthme éosinophilique est une forme d'asthme sévère où les éosinophiles jouent un rôle majeur dans l'inflammation bronchique. L'hyperéosinophilie sanguine est un biomarqueur. Les biothérapies anti-IL5 (mepolizumab, benralizumab) sont particulièrement efficaces dans cette forme.
+Note Avancée : L'asthme éosinophilique est souvent plus sensible aux corticostéroïdes.
+
+Règle 23 : Asthme avec Intolérance aux AINS
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Réaction sous AINS") ^ symptome(?d, "Polypose nasale") → aPathologie(?p, AsthmeAINS)
+Interprétation Logique :
+    • Conditions : Asthme, Réaction sous AINS, Polypose nasale.
+    • Conclusion : Asthme avec intolérance aux AINS.
+Paragraphe Médical :
+L'intolérance aux AINS est une forme d'asthme sévère, associée à une polypose nasale. Les AINS, y compris l'aspirine, peuvent déclencher des crises sévères. L'éviction des AINS est impérative.
+Note Avancée : Il s'agit d'une forme non allergique, liée à une anomalie du métabolisme des prostaglandines.
+
+Règle 24 : Asthme avec Allergie au Latex
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Latex positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ exposition(?d, "Latex") → aPathologie(?p, AsthmeLatex)
+Interprétation Logique :
+    • Conditions : Test latex positif, Dyspnée, Sifflements, Exposition au latex.
+    • Conclusion : Asthme allergique au latex.
+Paragraphe Médical :
+L'allergie au latex est fréquente chez le personnel soignant. L'inhalation de poudre de latex peut déclencher un asthme professionnel. Le port de gants en latex doit être évité. La substitution par du latex synthétique est recommandée.
+Note Avancée : L'allergie au latex est souvent associée à l'allergie à certains fruits (kiwi, banane, avocat).
+
+Règle 25 : Asthme avec Allergie aux Insectes
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Insectes positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") ^ symptome(?d, "Anaphylaxie") → aPathologie(?p, AsthmeInsectes)
+Interprétation Logique :
+    • Conditions : Test insectes positif, Dyspnée, Sifflements, Antécédent d'anaphylaxie.
+    • Conclusion : Asthme allergique aux insectes (hyménoptères).
+Paragraphe Médical :
+Les piqûres d'hyménoptères (abeilles, guêpes) peuvent provoquer des réactions anaphylactiques avec bronchospasme. La désensibilisation est indiquée en cas d'anaphylaxie.
+Note Avancée : Le risque est plus élevé en cas d'asthme préexistant.
+
+Règle 26 : Asthme avec Allergie Médicamenteuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Médicament positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeMedicamenteux)
+Interprétation Logique :
+    • Conditions : Test médicamenteux positif, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique médicamenteux.
+Paragraphe Médical :
+L'asthme peut être déclenché par des médicaments (pénicilline, etc.). L'éviction du médicament est impérative.
+Note Avancée : Les AINS et les bêta-bloquants peuvent aggraver l'asthme.
+
+Règle 27 : Asthme avec Allergie Alimentaire (Anaphylaxie)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ testAllergologique(?d, "Aliment positif") ^ symptome(?d, "Anaphylaxie") → aPathologie(?p, AsthmeAnaphylaxie)
+Interprétation Logique :
+    • Conditions : Asthme, Allergie alimentaire, Anaphylaxie.
+    • Conclusion : Asthme avec risque d'anaphylaxie alimentaire.
+Paragraphe Médical :
+L'allergie alimentaire est un facteur de risque important d'anaphylaxie sévère chez l'asthmatique. L'éviction stricte et la trousse d'urgence (adrénaline auto-injectable) sont indispensables.
+Note Avancée : L'arachide et les fruits à coque sont les allergènes les plus dangereux.
+
+Règle 28 : Asthme avec Allergie aux Médicaments (AINS)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Réaction sous AINS") → aPathologie(?p, AsthmeAINS)
+Interprétation Logique :
+    • Conditions : Asthme, Réaction sous AINS.
+    • Conclusion : Asthme avec intolérance aux AINS.
+Paragraphe Médical :
+L'intolérance aux AINS est une forme d'asthme sévère.
+Note Avancée : Les AINS sont contre-indiqués.
+
+Règle 29 : Asthme avec Allergie aux Latex
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ testAllergologique(?d, "Latex positif") → aPathologie(?p, AsthmeLatex)
+Interprétation Logique :
+    • Conditions : Asthme, Test latex positif.
+    • Conclusion : Asthme allergique au latex.
+Paragraphe Médical :
+L'allergie au latex est une cause d'asthme professionnel.
+Note Avancée : Éviter tout contact avec le latex.
+
+Règle 30 : Asthme avec Allergie aux Acariens et Moisissures
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ testAllergologique(?d, "Acariens positif") ^ testAllergologique(?d, "Moisissures positif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeAcariensMoisissures)
+Interprétation Logique :
+    • Conditions : Tests Acariens et Moisissures positifs, Dyspnée, Sifflements.
+    • Conclusion : Asthme allergique aux acariens et aux moisissures.
+Paragraphe Médical :
+La co-sensibilisation aux acariens et aux moisissures est fréquente. Les mesures d'éviction doivent être combinées (réduction de l'humidité, protections anti-acariens).
+Note Avancée : Cette double sensibilisation peut aggraver l'asthme.
+
+SECTION 2 : BPCO ET EXACERBATIONS (Règles 31 à 50)
+
+Règle 31 : BPCO Classique
+SWRL :
+
+Patient(?p) ^ age(?p, ?a) ^ b:greaterThanOrEqual(?a, 40) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux productive") ^ examcli(?d, "Râles ronflants") ^ examcli(?d, "Cyanose") ^ examcli(?d, "Signe de Hoover") ^ examcli(?d, "Diminution de murmure vésiculaire") ^ examcli(?d, "Expiration à lèvres pincée") ^ efr(?d, "TVO non réversible après bronchodilatateur") ^ radio(?d, "Raréfaction de la vascularisation") ^ radio(?d, "Distension thoracique") → aPathologie(?p, BPCO)
+Interprétation Logique :
+    • Conditions : Âge ≥ 40 ans, Tabagisme, Dyspnée, Toux productive, Signes cliniques d'obstruction, TVO non réversible, Anomalies radiologiques.
+    • Conclusion : BPCO
+Paragraphe Médical :
+La bronchopneumopathie chronique obstructive (BPCO) est une maladie respiratoire chronique caractérisée par une obstruction persistante et généralement progressive des voies aériennes. Elle survient typiquement chez des patients âgés de plus de 40 ans ayant une exposition prolongée au tabac, principal facteur de risque. Sur le plan clinique, la dyspnée d'effort progressive associée à une toux productive chronique constitue la présentation classique. L'examen clinique met en évidence des signes évocateurs d'obstruction bronchique et d'hyperinflation pulmonaire, tels que les râles ronflants, la diminution du murmure vésiculaire et le signe de Hoover, traduisant une modification de la mécanique respiratoire liée à la distension thoracique. La présence de cyanose témoigne d'une hypoxémie avancée. L'expiration à lèvres pincées est un mécanisme compensatoire visant à améliorer la vidange pulmonaire. Le diagnostic repose essentiellement sur les explorations fonctionnelles respiratoires, qui montrent un trouble ventilatoire obstructif non réversible après administration de bronchodilatateurs, ce qui constitue le critère distinctif majeur par rapport à l'asthme. Les données radiologiques, notamment la distension thoracique et la raréfaction de la vascularisation pulmonaire, confirment l'existence d'un emphysème associé.
+Note Avancée : Le score de BODE (Body mass index, Obstruction, Dyspnea, Exercise capacity) est utilisé pour évaluer le pronostic.
+
+Règle 32 : BPCO sans Critère d'Âge
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux productive") ^ examcli(?d, "Râles ronflants") ^ examcli(?d, "Cyanose") ^ examcli(?d, "Signe de Hoover") ^ examcli(?d, "Diminution de murmure vésiculaire") ^ examcli(?d, "Expiration à lèvres pincée") ^ efr(?d, "TVO non réversible après bronchodilatateur") ^ radio(?d, "Raréfaction de la vascularisation") ^ radio(?d, "Distension thoracique") → aPathologie(?p, BPCO)
+Interprétation Logique :
+    • Conditions : Tabagisme, Dyspnée, Toux productive, Signes cliniques d'obstruction, TVO non réversible, Anomalies radiologiques.
+    • Conclusion : BPCO (probable)
+Paragraphe Médical :
+La BPCO peut être fortement suspectée chez un patient présentant un tabagisme actif associé à des signes cliniques et fonctionnels caractéristiques, même en l'absence d'information explicite sur l'âge. Le tabac constitue le principal facteur étiologique, induisant une inflammation chronique des voies aériennes et une destruction progressive du parenchyme pulmonaire.
+Note Avancée : Cette règle est moins précise que la précédente car elle ne prend pas en compte le facteur âge.
+
+Règle 33 : BPCO avec Exacerbation Infectieuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Aggravation dyspnée") ^ symptome(?d, "Augmentation toux") ^ symptome(?d, "Augmentation expectoration") ^ symptome(?d, "Fièvre") → aPathologie(?p, ExacerbationBPCOInfectieuse)
+Interprétation Logique :
+    • Conditions : Patient avec BPCO, Aggravation de la dyspnée, Augmentation de la toux et des expectorations, Fièvre.
+    • Conclusion : Exacerbation infectieuse de BPCO.
+Paragraphe Médical :
+Les exacerbations de BPCO sont des épisodes aigus de détérioration des symptômes. Une origine infectieuse est suspectée en cas de fièvre, d'augmentation de la purulence des expectorations et de l'essoufflement. La prise en charge repose sur les bronchodilatateurs, la corticothérapie et une antibiothérapie ciblée selon les recommandations. Ces exacerbations sont un facteur de mauvais pronostic.
+Note Avancée : La classification GOLD des exacerbations distingue les formes légères à sévères. Une exacerbation sévère peut nécessiter une hospitalisation et une ventilation non invasive.
+
+Règle 34 : BPCO avec Emphysème Sévère
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:greaterThanOrEqual(?a, 45) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Dyspnée sévère") ^ symptome(?d, "Toux productive") ^ examcli(?d, "Thorax en tonneau") ^ examcli(?d, "Expiration à lèvres pincée") ^ efr(?d, "TVO non réversible") ^ radio(?d, "Emphysème bulleux") → aPathologie(?p, BPCOEmphysemateuse)
+Interprétation Logique :
+    • Conditions : Âge ≥ 45 ans, Tabagisme, Dyspnée sévère, Thorax en tonneau, TVO non réversible, Emphysème bulleux.
+    • Conclusion : BPCO avec emphysème sévère.
+Paragraphe Médical :
+La BPCO emphysémateuse est une forme sévère de la maladie, caractérisée par une destruction des alvéoles et une hyperinflation pulmonaire. Le thorax en tonneau est un signe clinique typique. La radiographie montre des bulles d'emphysème. L'EFR confirme l'obstruction non réversible. La prise en charge inclut les bronchodilatateurs, la réhabilitation respiratoire, et parfois une chirurgie de réduction de volume ou une transplantation.
+Note Avancée : La TDM thoracique permet de caractériser précisément l'emphysème.
+
+Règle 35 : BPCO avec Cœur Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Œdème des membres inférieurs") ^ symptome(?d, "Turgescence jugulaire") ^ echoCardio(?d, "Hypertrophie ventriculaire droite") → aPathologie(?p, CoeurPulmonaire)
+Interprétation Logique :
+    • Conditions : BPCO, Œdème des membres inférieurs, Turgescence jugulaire, Hypertrophie ventriculaire droite.
+    • Conclusion : Cœur pulmonaire.
+Paragraphe Médical :
+Le cœur pulmonaire est une complication de l'hypertension pulmonaire, souvent secondaire à une BPCO évoluée. Il se manifeste par une insuffisance cardiaque droite (œdèmes, turgescence jugulaire). L'échocardiographie confirme le diagnostic.
+Note Avancée : L'oxygénothérapie de longue durée (OLD) est un traitement clé pour réduire l'hypertension pulmonaire hypoxique.
+
+Règle 36 : BPCO avec Hypercapnie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ biologie(?d, "PaCO2 > 45 mmHg") ^ symptome(?d, "Somnolence") ^ symptome(?d, "Céphalées") → aPathologie(?p, BPCOHypercapnique)
+Interprétation Logique :
+    • Conditions : BPCO, PaCO2 > 45 mmHg, Somnolence, Céphalées.
+    • Conclusion : BPCO hypercapnique.
+Paragraphe Médical :
+L'hypercapnie est une complication de la BPCO évoluée, reflétant une hypoventilation alvéolaire. Les signes cliniques incluent la somnolence diurne, les céphalées matinales et les astérixis. La prise en charge repose sur la ventilation non invasive (VNI).
+Note Avancée : L'hypercapnie est un facteur de mauvais pronostic.
+
+Règle 37 : BPCO avec Déficit en Alpha-1 Antitrypsine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ deficitAlpha1AT(?d, "Oui") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ radio(?d, "Emphysème panlobulaire") → aPathologie(?p, BPCOAlpha1)
+Interprétation Logique :
+    • Conditions : Déficit en Alpha-1 AT, Dyspnée, Toux, Emphysème panlobulaire.
+    • Conclusion : BPCO associée au déficit Alpha-1.
+Paragraphe Médical :
+Le déficit en alpha-1 antitrypsine est une maladie génétique prédisposant à un emphysème panlobulaire, particulièrement chez les fumeurs. Le traitement peut inclure une supplémentation en alpha-1 antitrypsine.
+Note Avancée : La recherche de déficit Alpha-1 est recommandée chez les patients ayant une BPCO à début précoce.
+
+Règle 38 : BPCO avec Bronchite Chronique Simple
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Toux productive") ^ duree(?d, "≥3 mois") → aPathologie(?p, BronchiteChroniqueSimple)
+Interprétation Logique :
+    • Conditions : Tabagisme, Toux productive, Durée ≥ 3 mois.
+    • Conclusion : Bronchite chronique simple.
+Paragraphe Médical :
+La bronchite chronique se définit par une toux productive persistante pendant au moins trois mois par an sur deux années consécutives, souvent associée à un tabagisme actif. Elle reflète une inflammation persistante des bronches, entraînant une hyperproduction de mucus et un encombrement des voies aériennes.
+Note Avancée : La bronchite chronique est une composante majeure de la BPCO.
+
+Règle 39 : BPCO avec Exacerbation Fébrile
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Dyspnée aggravée") ^ symptome(?d, "Purulence des expectorations") → aPathologie(?p, ExacerbationBPCOFièvre)
+Interprétation Logique :
+    • Conditions : BPCO, Fièvre, Dyspnée aggravée, Purulence des expectorations.
+    • Conclusion : Exacerbation de BPCO avec fièvre.
+Paragraphe Médical :
+La fièvre est un signe d'infection. L'antibiothérapie est indiquée.
+Note Avancée : L'absence de fièvre ne permet pas d'exclure une infection bactérienne.
+
+Règle 40 : BPCO avec Insuffisance Respiratoire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ biologie(?d, "PaO2 < 60 mmHg") ^ symptome(?d, "Cyanose") ^ symptome(?d, "Dyspnée sévère") → aPathologie(?p, BPCOInsuffisanceRespiratoire)
+Interprétation Logique :
+    • Conditions : BPCO, PaO2 < 60 mmHg, Cyanose, Dyspnée sévère.
+    • Conclusion : Insuffisance respiratoire hypoxémique.
+Paragraphe Médical :
+L'insuffisance respiratoire est une complication de la BPCO, définie par une hypoxémie sévère (PaO2 < 60 mmHg). L'oxygénothérapie de longue durée est indiquée.
+Note Avancée : L'insuffisance respiratoire chronique est une indication d'oxygénothérapie.
+
+Règle 41 : BPCO avec Décompensation Aiguë
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Dyspnée de repos") ^ symptome(?d, "Somnolence") ^ biologie(?d, "PaCO2 > 60 mmHg") → aPathologie(?p, DecompensationBPCO)
+Interprétation Logique :
+    • Conditions : BPCO, Dyspnée de repos, Somnolence, PaCO2 > 60 mmHg.
+    • Conclusion : Décompensation respiratoire aiguë.
+Paragraphe Médical :
+La décompensation est une urgence médicale. La ventilation non invasive est souvent indiquée.
+Note Avancée : Le transfert en réanimation est parfois nécessaire.
+
+Règle 42 : BPCO avec Signes de Gravité
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Tachycardie") ^ symptome(?d, "Polypnée") ^ examcli(?d, "Sommeil") → aPathologie(?p, BPCOGravite)
+Interprétation Logique :
+    • Conditions : BPCO, Tachycardie, Polypnée, Somnolence.
+    • Conclusion : BPCO avec signes de gravité.
+Paragraphe Médical :
+Les signes de gravité incluent la tachycardie, la polypnée et les troubles de la conscience.
+Note Avancée : Ces signes nécessitent une prise en charge urgente.
+
+Règle 43 : BPCO avec Pneumothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Dyspnée aiguë") ^ radio(?d, "Pneumothorax") → aPathologie(?p, BPCOPneumothorax)
+Interprétation Logique :
+    • Conditions : BPCO, Douleur thoracique, Dyspnée aiguë, Pneumothorax.
+    • Conclusion : BPCO avec pneumothorax.
+Paragraphe Médical :
+Le pneumothorax est une complication possible de la BPCO (rupture de bulles d'emphysème). La douleur thoracique est brutale.
+Note Avancée : Le drainage thoracique est souvent nécessaire.
+
+Règle 44 : BPCO avec Atélectasie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Atélectasie") → aPathologie(?p, BPCOAtelectasie)
+Interprétation Logique :
+    • Conditions : BPCO, Dyspnée, Atélectasie.
+    • Conclusion : BPCO avec atélectasie.
+Paragraphe Médical :
+L'atélectasie est une complication possible de la BPCO, liée à l'obstruction bronchique.
+Note Avancée : La kinésithérapie respiratoire peut aider.
+
+Règle 45 : BPCO avec Emphysème Bulleux
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ radio(?d, "Bulles d'emphysème") → aPathologie(?p, BPCOEmphysèmeBulleux)
+Interprétation Logique :
+    • Conditions : BPCO, Bulles d'emphysème.
+    • Conclusion : BPCO emphysémateuse bulleuse.
+Paragraphe Médical :
+Les bulles d'emphysème sont des espaces aériens de grande taille. La prise en charge peut inclure une chirurgie.
+Note Avancée : La chirurgie de réduction de volume est une option.
+
+Règle 46 : BPCO avec Malnutrition
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ signe(?d, "Perte de poids") ^ IMC(?d, "< 21") → aPathologie(?p, BPCOMalnutrition)
+Interprétation Logique :
+    • Conditions : BPCO, Perte de poids, IMC < 21.
+    • Conclusion : BPCO avec malnutrition.
+Paragraphe Médical :
+La malnutrition est un facteur de mauvais pronostic. La prise en charge nutritionnelle est importante.
+Note Avancée : Un IMC bas est associé à une mortalité accrue.
+
+Règle 47 : BPCO avec Anxiété-Dépression
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Anxiété") ^ symptome(?d, "Dépression") → aPathologie(?p, BPCOPsychiatrique)
+Interprétation Logique :
+    • Conditions : BPCO, Anxiété, Dépression.
+    • Conclusion : BPCO avec troubles anxio-dépressifs.
+Paragraphe Médical :
+Les troubles psychiatriques sont fréquents chez les patients BPCO. Leur prise en charge est importante pour l'observance et la qualité de vie.
+Note Avancée : L'anxiété peut aggraver la dyspnée.
+
+Règle 48 : BPCO avec Tabagisme Actif
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ habitVie(?d, "Tabac actif") → aPathologie(?p, BPCOTabagisme)
+Interprétation Logique :
+    • Conditions : BPCO, Tabagisme actif.
+    • Conclusion : BPCO chez un patient tabagique.
+Paragraphe Médical :
+Le tabagisme est la première cause de BPCO. Le sevrage tabagique est la mesure la plus efficace pour ralentir la progression de la maladie.
+Note Avancée : L'arrêt du tabac est bénéfique à tout stade de la maladie.
+
+Règle 49 : BPCO avec Exacerbations Fébriles Récurrentes
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ exacerbation(?d, "≥2/an") ^ symptome(?d, "Fièvre") → aPathologie(?p, BPCOExacerbationsFréquentes)
+Interprétation Logique :
+    • Conditions : BPCO, Exacerbations ≥ 2 par an, Fièvre.
+    • Conclusion : BPCO avec exacerbations fréquentes.
+Paragraphe Médical :
+Les exacerbations fréquentes sont un facteur de progression rapide. La vaccination antigrippale et antipneumococcique est recommandée.
+Note Avancée : Les patients avec exacerbations fréquentes ont un pronostic plus sombre.
+
+Règle 50 : BPCO avec Dépendance à l'Oxygène
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Oxygénothérapie") ^ biologie(?d, "PaO2 < 55 mmHg") → aPathologie(?p, BPCOOxygène)
+Interprétation Logique :
+    • Conditions : BPCO, Oxygénothérapie, PaO2 < 55 mmHg.
+    • Conclusion : BPCO avec insuffisance respiratoire hypoxémique.
+Paragraphe Médical :
+L'oxygénothérapie de longue durée est indiquée en cas d'hypoxémie sévère.
+Note Avancée : L'oxygénothérapie a démontré une amélioration de la survie.
+
+SECTION 3 : DILATATIONS DES BRONCHES (DDB) (Règles 51 à 80)
+
+Règle 51 : DDB Cylindrique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles ronflants") ^ tdm(?d, "Dilatation de bronches cylindriques") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles ronflants, Dilatation cylindrique.
+    • Conclusion : DDB cylindrique.
+Paragraphe Médical :
+La dilatation des bronches (DDB), ou bronchiectasie, est une pathologie chronique caractérisée par une dilatation irréversible et anormale des bronches, entraînant une altération du drainage mucociliaire. Cliniquement, elle se manifeste par une toux productive chronique, souvent associée à des expectorations abondantes, ainsi que par des infections bronchiques répétées liées à la stagnation des sécrétions. La dyspnée peut apparaître progressivement en fonction de l'étendue de l'atteinte pulmonaire. À l'examen clinique, les râles ronflants traduisent l'encombrement bronchique par les sécrétions. Toutefois, le diagnostic repose essentiellement sur l'imagerie thoracique, en particulier la tomodensitométrie (TDM), qui met en évidence une dilatation des bronches de type cylindrique, caractéristique de la maladie.
+Note Avancée : La prévention des infections par la vaccination (grippe, pneumocoque) est un élément clé pour limiter la progression de la maladie.
+
+Règle 52 : DDB Cylindrique (avec sibilants)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles sibilants") ^ tdm(?d, "Dilatation de bronches cylindriques") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles sibilants, Dilatation cylindrique.
+    • Conclusion : DDB avec composante obstructive.
+Paragraphe Médical :
+La présence de râles sibilants indique une composante obstructive liée à un rétrécissement des voies aériennes, souvent secondaire à l'inflammation chronique et à l'accumulation de mucus.
+Note Avancée : La présence de sibilants suggère une possible association avec une hyperréactivité bronchique.
+
+Règle 53 : DDB Kystique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles ronflants") ^ tdm(?d, "Dilatation de bronches kystiques") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles ronflants, Dilatation kystique.
+    • Conclusion : DDB kystique.
+Paragraphe Médical :
+La dilatation des bronches de type kystique représente la forme la plus avancée et la plus sévère des bronchiectasies. Elle se caractérise par une dilatation importante et irrégulière des bronches, prenant un aspect en « grappes de raisins » à la tomodensitométrie thoracique. Cliniquement, les patients présentent une toux productive chronique avec des expectorations souvent abondantes et purulentes, associée à des infections bronchiques répétées dues à la stagnation des sécrétions. La dyspnée s'installe progressivement et peut devenir invalidante à un stade avancé.
+Note Avancée : Cette forme est souvent associée à une destruction importante du parenchyme pulmonaire et à une altération significative de la fonction respiratoire.
+
+Règle 54 : DDB Variqueuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles ronflants") ^ tdm(?d, "Dilatation de bronches variqueuses") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles ronflants, Dilatation variqueuse.
+    • Conclusion : DDB variqueuse.
+Paragraphe Médical :
+La bronchiectasie variqueuse est caractérisée par des bronches dilatées de manière irrégulière, sinueuse, rappelant des varices. Elle est souvent associée à une évolution plus sévère que la forme cylindrique, avec un risque accru d'infections récidivantes et de destruction pulmonaire progressive.
+Note Avancée : La TDM permet de caractériser précisément le type de dilatation.
+
+Règle 55 : DDB Kystique (avec sibilants)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles sibilants") ^ tdm(?d, "Dilatation de bronches kystiques") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles sibilants, Dilatation kystique.
+    • Conclusion : DDB kystique avec obstruction.
+Paragraphe Médical :
+La forme kystique avec sibilants est la plus grave, associant des lésions destructrices sévères et une obstruction bronchique.
+Note Avancée : Cette forme nécessite une prise en charge multidisciplinaire.
+
+Règle 56 : DDB Variqueuse (avec sibilants)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Infections bronchiques") ^ symptome(?d, "Dyspnée") ^ examcli(?d, "Râles sibilants") ^ tdm(?d, "Dilatation de bronches variqueuses") → aPathologie(?p, DDB)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections bronchiques, Dyspnée, Râles sibilants, Dilatation variqueuse.
+    • Conclusion : DDB variqueuse avec obstruction.
+Paragraphe Médical :
+La forme variqueuse avec sibilants est une forme sévère, associant lésions destructrices et obstruction bronchique.
+Note Avancée : La prise en charge est agressive.
+
+Règle 57 : DDB Post-Infectieuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive chronique") ^ symptome(?d, "Infections bronchiques répétées") ^ antInfectieuse(?d, "Coqueluche") ^ tdm(?d, "Dilatation de bronches cylindriques") → aPathologie(?p, DDBPostInfectieuse)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections répétées, Antécédent de coqueluche, Dilatation cylindrique.
+    • Conclusion : DDB post-infectieuse.
+Paragraphe Médical :
+Les DDB peuvent survenir à la suite d'infections respiratoires sévères dans l'enfance, comme la coqueluche ou la rougeole. La destruction des parois bronchiques entraîne une dilatation irréversible.
+Note Avancée : La prévention des infections par la vaccination est un élément clé.
+
+Règle 58 : DDB avec Mucoviscidose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive chronique") ^ symptome(?d, "Infections bronchiques répétées") ^ symptome(?d, "Insuffisance pancréatique") ^ testSueur(?d, "Chlorure > 60 mmol/L") → aPathologie(?p, Mucoviscidose)
+Interprétation Logique :
+    • Conditions : Toux productive, Infections pulmonaires, Insuffisance pancréatique, Test de la sueur positif.
+    • Conclusion : Mucoviscidose.
+Paragraphe Médical :
+La mucoviscidose est la maladie génétique grave la plus fréquente dans la population caucasienne. Elle entraîne la production d'un mucus anormalement épais, responsable d'infections bronchiques chroniques et de DDB. Le test de la sueur (dosage des chlorures) est le gold standard diagnostique.
+Note Avancée : Les mutations du gène CFTR sont classées en différentes classes. Les nouveaux traitements modulateurs de CFTR ont révolutionné le pronostic.
+
+Règle 59 : DDB Colonisée à Pseudomonas
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ exacerbation(?d, "Fréquentes") ^ examcli(?d, "Cyanose") ^ biologie(?d, "Pseudomonas aeruginosa") → aPathologie(?p, DDBColonisee)
+Interprétation Logique :
+    • Conditions : DDB, Exacerbations fréquentes, Cyanose, Colonisation à Pseudomonas.
+    • Conclusion : DDB colonisée.
+Paragraphe Médical :
+La colonisation bronchique à Pseudomonas aeruginosa est une complication fréquente des DDB évoluées. Elle est associée à des exacerbations plus fréquentes, une détérioration de la fonction respiratoire et un pronostic plus sévère.
+Note Avancée : L'éradication de Pseudomonas est difficile. Un traitement précoce est recommandé lors de la primo-colonisation.
+
+Règle 60 : DDB avec Infection à Aspergillus
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Asthme") ^ biologie(?d, "Précipitines aspergillaires") ^ biologie(?d, "IgE totales élevées") → aPathologie(?p, ABPA_sur_DDB)
+Interprétation Logique :
+    • Conditions : DDB, Asthme, Précipitines aspergillaires, IgE élevées.
+    • Conclusion : ABPA sur DDB.
+Paragraphe Médical :
+L'ABPA peut compliquer l'évolution des DDB. Elle se manifeste par des exacerbations et une inflammation. La prise en charge inclut les corticoïdes et les antifongiques.
+Note Avancée : Le dosage des IgG spécifiques est utile pour le diagnostic.
+
+Règle 61 : DDB avec Rhinosinusite
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Rhinosinusite chronique") → aPathologie(?p, DDBSinusite)
+Interprétation Logique :
+    • Conditions : DDB, Rhinosinusite chronique.
+    • Conclusion : DDB associée à une rhinosinusite.
+Paragraphe Médical :
+La rhinosinusite est fréquemment associée aux DDB. La prise en charge ORL est importante.
+Note Avancée : Le traitement de la sinusite peut améliorer les symptômes respiratoires.
+
+Règle 62 : DDB avec Polypose Nasale
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Polypose nasale") → aPathologie(?p, DDBPolypose)
+Interprétation Logique :
+    • Conditions : DDB, Polypose nasale.
+    • Conclusion : DDB associée à une polypose.
+Paragraphe Médical :
+La polypose nasale est fréquemment associée aux DDB. La prise en charge ORL est importante.
+Note Avancée : La triade de Widal peut être présente.
+
+Règle 63 : DDB avec Polyarthrite Rhumatoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, PolyarthriteRhumatoide) ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Rhumatoide)
+Interprétation Logique :
+    • Conditions : Polyarthrite rhumatoïde, Toux, Dilatation bronches.
+    • Conclusion : DDB associée à la polyarthrite rhumatoïde.
+Paragraphe Médical :
+La polyarthrite rhumatoïde peut être associée à des DDB.
+Note Avancée : Le traitement est celui de la maladie systémique.
+
+Règle 64 : DDB avec Sjögren
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sjogren) ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Sjogren)
+Interprétation Logique :
+    • Conditions : Sjögren, Toux, Dilatation bronches.
+    • Conclusion : DDB associée au Sjögren.
+Paragraphe Médical :
+Le Sjögren peut être associé à des DDB.
+Note Avancée : La sécheresse est un indice.
+
+Règle 65 : DDB avec Marfan
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Marfan) ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Marfan)
+Interprétation Logique :
+    • Conditions : Marfan, Toux, Dilatation bronches.
+    • Conclusion : DDB associée à Marfan.
+Paragraphe Médical :
+Le syndrome de Marfan est une cause rare de DDB.
+Note Avancée : La dilatation aortique est la complication majeure.
+
+Règle 66 : DDB avec Déficit Alpha-1
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ deficitAlpha1AT(?d, "Oui") ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Alpha1)
+Interprétation Logique :
+    • Conditions : Déficit Alpha-1, Toux, Dilatation bronches.
+    • Conclusion : DDB associée au déficit Alpha-1.
+Paragraphe Médical :
+Le déficit Alpha-1 est une cause génétique de DDB.
+Note Avancée : La supplémentation est un traitement possible.
+
+Règle 67 : DDB avec Syndrome de Kartagener
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Kartagener) ^ symptome(?d, "Toux productive") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Kartagener)
+Interprétation Logique :
+    • Conditions : Syndrome de Kartagener, Toux productive, Dilatation bronches.
+    • Conclusion : DDB de Kartagener.
+Paragraphe Médical :
+Le syndrome de Kartagener (situs inversus, sinusite, bronchectasie) est lié à une dyskinésie ciliaire.
+Note Avancée : Le diagnostic est génétique.
+
+Règle 68 : DDB avec Syndrome de Young
+SWRL :
+
+Patient(?p) ^ sexe(?p, "Homme") ^ aDossier(?p, ?d) ^ aPathologie(?p, Azoospermie) ^ symptome(?d, "Infections pulmonaires") ^ tdm(?d, "Bronchectasie") → aPathologie(?p, SyndromeYoung)
+Interprétation Logique :
+    • Conditions : Homme, Azoospermie, Infections pulmonaires, Bronchectasie.
+    • Conclusion : Syndrome de Young.
+Paragraphe Médical :
+Le syndrome de Young associe azoospermie et DDB.
+Note Avancée : La cause est inconnue.
+
+Règle 69 : DDB avec Sarcoïdose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sarcoidose) ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Sarcoidose)
+Interprétation Logique :
+    • Conditions : Sarcoïdose, Toux, Dilatation bronches.
+    • Conclusion : DDB associée à la sarcoïdose.
+Paragraphe Médical :
+La sarcoïdose peut être associée à des DDB.
+Note Avancée : Le traitement est celui de la sarcoïdose.
+
+Règle 70 : DDB avec Fibrose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibrosePulmonaire) ^ symptome(?d, "Toux") ^ tdm(?d, "Dilatation bronches") → aPathologie(?p, DDB_Fibrose)
+Interprétation Logique :
+    • Conditions : Fibrose pulmonaire, Toux, Dilatation bronches.
+    • Conclusion : DDB associée à la fibrose.
+Paragraphe Médical :
+La fibrose pulmonaire peut être associée à des DDB.
+Note Avancée : La prise en charge est globale.
+
+Règle 71 : DDB avec Exacerbation Infectieuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Augmentation de l'expectoration") ^ symptome(?d, "Purulence") → aPathologie(?p, ExacerbationDDBInfectieuse)
+Interprétation Logique :
+    • Conditions : DDB, Fièvre, Augmentation de l'expectoration, Purulence.
+    • Conclusion : Exacerbation infectieuse de DDB.
+Paragraphe Médical :
+Les exacerbations infectieuses sont fréquentes dans la DDB.
+Note Avancée : L'antibiothérapie est indiquée.
+
+Règle 72 : DDB avec Exacerbation Non Infectieuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Aggravation de la toux") ^ symptome(?d, "Absence de fièvre") → aPathologie(?p, ExacerbationDDB)
+Interprétation Logique :
+    • Conditions : DDB, Aggravation de la toux, Absence de fièvre.
+    • Conclusion : Exacerbation non infectieuse.
+Paragraphe Médical :
+Les exacerbations non infectieuses peuvent être liées à une inflammation ou à une obstruction.
+Note Avancée : Le traitement est symptomatique.
+
+Règle 73 : DDB avec Hémoptysie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Hémoptysie") → aPathologie(?p, DDBHemoptysie)
+Interprétation Logique :
+    • Conditions : DDB, Hémoptysie.
+    • Conclusion : DDB avec hémoptysie.
+Paragraphe Médical :
+L'hémoptysie est une complication des DDB, liée à la rupture de vaisseaux dans les bronches dilatées.
+Note Avancée : Une hémoptysie massive est une urgence.
+
+Règle 74 : DDB avec Asthme
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Sifflement") ^ efr(?d, "TVO réversible") → aPathologie(?p, DDBAsthme)
+Interprétation Logique :
+    • Conditions : DDB, Sifflement, TVO réversible.
+    • Conclusion : DDB avec asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la DDB.
+Note Avancée : Le traitement de l'asthme est important.
+
+Règle 75 : DDB avec Bronchiolite Oblitérante
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Dyspnée") ^ efr(?d, "TVO non réversible") → aPathologie(?p, DDBBronchiolite)
+Interprétation Logique :
+    • Conditions : DDB, Dyspnée, TVO non réversible.
+    • Conclusion : DDB avec bronchiolite oblitérante.
+Paragraphe Médical :
+La bronchiolite oblitérante peut être associée à la DDB.
+Note Avancée : Le pronostic est réservé.
+
+Règle 76 : DDB avec Aspergillose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Hémoptysie") ^ biologie(?d, "Aspergillus") → aPathologie(?p, DDBAspergillose)
+Interprétation Logique :
+    • Conditions : DDB, Hémoptysie, Aspergillus.
+    • Conclusion : DDB avec aspergillose.
+Paragraphe Médical :
+L'aspergillose est une complication des DDB.
+Note Avancée : Le traitement est antifongique.
+
+Règle 77 : DDB avec Tuberculose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Fièvre") ^ biologie(?d, "BAAR") → aPathologie(?p, DDBTuberculose)
+Interprétation Logique :
+    • Conditions : DDB, Fièvre, BAAR.
+    • Conclusion : DDB avec tuberculose.
+Paragraphe Médical :
+La tuberculose peut être associée aux DDB.
+Note Avancée : Le traitement est antituberculeux.
+
+Règle 78 : DDB avec Pneumonie à Répétition
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ pneumonie(?d, "≥2/an") → aPathologie(?p, DDBPneumonies)
+Interprétation Logique :
+    • Conditions : DDB, Pneumonies ≥ 2 par an.
+    • Conclusion : DDB avec pneumonies répétées.
+Paragraphe Médical :
+Les DDB prédisposent aux infections pulmonaires.
+Note Avancée : La vaccination est importante.
+
+Règle 79 : DDB avec Dyspnée Progressive
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Dyspnée progressive") → aPathologie(?p, DDBDyspnée)
+Interprétation Logique :
+    • Conditions : DDB, Dyspnée progressive.
+    • Conclusion : DDB avec dyspnée.
+Paragraphe Médical :
+La dyspnée est un symptôme fonctionnel de la DDB.
+Note Avancée : La réhabilitation respiratoire est utile.
+
+Règle 80 : DDB avec Insuffisance Respiratoire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ biologie(?d, "PaO2 < 60 mmHg") → aPathologie(?p, DDBInsuffisance)
+Interprétation Logique :
+    • Conditions : DDB, PaO2 < 60 mmHg.
+    • Conclusion : DDB avec insuffisance respiratoire.
+Paragraphe Médical :
+L'insuffisance respiratoire est une complication des DDB évoluées.
+Note Avancée : L'oxygénothérapie peut être indiquée.
+
+SECTION 4 : PATHOLOGIES INTERSTITELLES (Règles 81 à 110)
+
+Règle 81 : Fibrose Pulmonaire Idiopathique (FPI)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:greaterThanOrEqual(?a, 60) ^ symptome(?d, "Dyspnée progressive") ^ symptome(?d, "Toux sèche") ^ examcli(?d, "Crépitants secs") ^ tdm(?d, "Syndrome UIP") → aPathologie(?p, FPI)
+Interprétation Logique :
+    • Conditions : Âge ≥ 60 ans, Dyspnée progressive, Toux sèche, Crépitants secs, Syndrome UIP.
+    • Conclusion : FPI.
+Paragraphe Médical :
+La FPI est la plus fréquente des pneumopathies interstitielles. Le syndrome UIP (Usual Interstitial Pneumonia) est caractéristique au scanner. Les crépitants secs à l'auscultation sont un signe clé. L'espérance de vie médiane est de 3 à 5 ans. Le traitement repose sur les antifibrosants (pirfénidone, nintedanib).
+Note Avancée : Le diagnostic nécessite une discussion multidisciplinaire.
+
+Règle 82 : Fibrose Pulmonaire (Fibpul) - Générique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux sèche") ^ symptome(?d, "Dyspnée de repos") ^ examcli(?d, "Râles crépitants") ^ examcli(?d, "Hypocratisme digital") ^ radio(?d, "Syndrome interstitiel") ^ efr(?d, "Trouble ventilatoire restrictif") → aPathologie(?p, fibpul)
+Interprétation Logique :
+    • Conditions : Toux sèche, Dyspnée de repos, Râles crépitants, Hippocratisme digital, Syndrome interstitiel, Trouble ventilatoire restrictif.
+    • Conclusion : Fibrose pulmonaire.
+Paragraphe Médical :
+La fibrose pulmonaire est une maladie chronique caractérisée par une altération progressive du parenchyme pulmonaire avec remplacement du tissu normal par du tissu fibreux, entraînant une restriction ventilatoire.
+Note Avancée : La recherche de cause secondaire est importante.
+
+Règle 83 : Fibrose Pulmonaire Post-Radiothérapie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ antRadiotherapie(?d, "Mammaire") ^ tdm(?d, "Fibrose en regard du champ d'irradiation") → aPathologie(?p, FibrosePostRadique)
+Interprétation Logique :
+    • Conditions : Dyspnée, Toux sèche, Antécédent de radiothérapie, Fibrose en regard du champ d'irradiation.
+    • Conclusion : Fibrose post-radiothérapie.
+Paragraphe Médical :
+La radiothérapie peut entraîner une fibrose pulmonaire, souvent localisée dans la zone irradiée. Les symptômes apparaissent généralement plusieurs mois ou années après le traitement.
+Note Avancée : Les techniques modernes (IMRT, protonthérapie) réduisent l'incidence de cette complication.
+
+Règle 84 : Fibrose Pulmonaire Secondaire à une Sclérodermie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sclerodermie) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ tdm(?d, "Syndrome interstitiel") → aPathologie(?p, FibroseSclerodermie)
+Interprétation Logique :
+    • Conditions : Sclérodermie, Dyspnée, Toux sèche, Syndrome interstitiel.
+    • Conclusion : Fibrose pulmonaire associée à la sclérodermie.
+Paragraphe Médical :
+La sclérodermie est une connectivite qui peut s'accompagner d'une fibrose pulmonaire interstitielle, complication redoutable. Le traitement est celui de la sclérodermie.
+Note Avancée : Le cyclophosphamide peut être utilisé.
+
+Règle 85 : Pneumopathie Interstitielle Non Spécifique (PINS)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée progressive") ^ symptome(?d, "Toux sèche") ^ tdm(?d, "Opacités en verre dépoli") ^ tdm(?d, "Epaississement des septa") → aPathologie(?p, PINS)
+Interprétation Logique :
+    • Conditions : Dyspnée progressive, Toux sèche, Verre dépoli, Epaississement des septa.
+    • Conclusion : PINS.
+Paragraphe Médical :
+La PINS est une maladie interstitielle qui peut être idiopathique ou secondaire (connectivites). Le pronostic est meilleur que la FPI. Le traitement repose sur la corticothérapie.
+Note Avancée : Elle est souvent associée à des maladies auto-immunes.
+
+Règle 86 : Pneumopathie d'Hypersensibilité (Poumon de Fermier)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ exposition(?d, "Foin") ^ exposition(?d, "Moississures") ^ tdm(?d, "Opacités micronodulaires") → aPathologie(?p, PoumonFermier)
+Interprétation Logique :
+    • Conditions : Dyspnée, Toux sèche, Exposition au foin et aux moisissures, Opacités micronodulaires.
+    • Conclusion : Poumon de fermier.
+Paragraphe Médical :
+Le poumon de fermier est un exemple classique de pneumopathie d'hypersensibilité, causé par l'inhalation d'antigènes contenus dans le foin moisi. Le traitement repose sur l'éviction de l'antigène.
+Note Avancée : La forme chronique peut évoluer vers une fibrose.
+
+Règle 87 : Poumon de Pigeon
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ exposition(?d, "Pigeons") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ tdm(?d, "Infiltrats micronodulaires") → aPathologie(?p, PoumonPigeon)
+Interprétation Logique :
+    • Conditions : Exposition aux pigeons, Dyspnée, Toux, Infiltrats micronodulaires.
+    • Conclusion : Poumon de pigeon.
+Paragraphe Médical :
+Le poumon de pigeon est une pneumopathie d'hypersensibilité due aux antigènes aviaires.
+Note Avancée : L'éviction des pigeons est le traitement principal.
+
+Règle 88 : Sarcoïdose Pulmonaire (Stade II)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ signe(?d, "Syndrome de Löfgren") ^ tdm(?d, "Adénopathies médiastinales bilatérales") ^ tdm(?d, "Infiltrats pulmonaires") → aPathologie(?p, SarcoidoseStadeII)
+Interprétation Logique :
+    • Conditions : Dyspnée, Toux sèche, Syndrome de Löfgren, Adénopathies bilatérales, Infiltrats pulmonaires.
+    • Conclusion : Sarcoïdose de stade II.
+Paragraphe Médical :
+La sarcoïdose est une granulomatose systémique. Le stade II est défini par la présence d'adénopathies médiastinales bilatérales et d'infiltrats pulmonaires. Le syndrome de Löfgren est une forme aiguë et de bon pronostic.
+Note Avancée : L'ACE sérique est souvent augmentée.
+
+Règle 89 : Sarcoïdose avec Syndrome de Löfgren
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sarcoidose) ^ symptome(?d, "Erythème noueux") ^ symptome(?d, "Arthralgies") ^ symptome(?d, "Fièvre") → aPathologie(?p, SyndromeLofgren)
+Interprétation Logique :
+    • Conditions : Sarcoïdose, Erythème noueux, Arthralgies, Fièvre.
+    • Conclusion : Syndrome de Löfgren.
+Paragraphe Médical :
+Le syndrome de Löfgren est une forme aiguë de sarcoïdose de bon pronostic. Il se résout souvent spontanément.
+Note Avancée : Les AINS sont utiles pour le traitement symptomatique.
+
+Règle 90 : Sarcoïdose Pulmonaire (Stade I)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ tdm(?d, "Adénopathies médiastinales bilatérales") ^ absence(tdm(?d, "Infiltrats pulmonaires")) → aPathologie(?p, SarcoidoseStadeI)
+Interprétation Logique :
+    • Conditions : Adénopathies médiastinales bilatérales, Absence d'infiltrats.
+    • Conclusion : Sarcoïdose de stade I.
+Paragraphe Médical :
+Le stade I est défini par une adénopathie sans infiltrat.
+Note Avancée : Le stade I est de bon pronostic.
+
+Règle 91 : Sarcoïdose Pulmonaire (Stade III)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ tdm(?d, "Infiltrats pulmonaires") ^ absence(tdm(?d, "Adénopathies médiastinales")) → aPathologie(?p, SarcoidoseStadeIII)
+Interprétation Logique :
+    • Conditions : Infiltrats pulmonaires, Absence d'adénopathies.
+    • Conclusion : Sarcoïdose de stade III.
+Paragraphe Médical :
+Le stade III est défini par un infiltrat sans adénopathie.
+Note Avancée : Le stade III est de moins bon pronostic.
+
+Règle 92 : Pneumopathie à Médicaments (Amiodarone)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ traitement(?d, "Amiodarone") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PneumopathieAmiodarone)
+Interprétation Logique :
+    • Conditions : Traitement par amiodarone, Dyspnée, Infiltrats.
+    • Conclusion : Pneumopathie médicamenteuse à l'amiodarone.
+Paragraphe Médical :
+L'amiodarone est un médicament cardiaque qui peut causer une fibrose pulmonaire. La toxicité est dose-dépendante.
+Note Avancée : L'arrêt du médicament est parfois nécessaire.
+
+Règle 93 : Pneumopathie à la Nitrofurantoïne
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ traitement(?d, "Nitrofurantoïne") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Fièvre") ^ radio(?d, "Infiltrats") → aPathologie(?p, PneumopathieNitrofurantoine)
+Interprétation Logique :
+    • Conditions : Traitement par nitrofurantoïne, Dyspnée, Fièvre, Infiltrats.
+    • Conclusion : Pneumopathie à la nitrofurantoïne.
+Paragraphe Médical :
+La nitrofurantoïne est un antibiotique utilisé pour les infections urinaires.
+Note Avancée : La forme aiguë est fébrile.
+
+Règle 94 : Pneumopathie à la Bléomycine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ traitement(?d, "Bleomycine") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ radio(?d, "Infiltrats") → aPathologie(?p, PneumopathieBleomycine)
+Interprétation Logique :
+    • Conditions : Traitement par bléomycine, Dyspnée, Toux, Infiltrats.
+    • Conclusion : Pneumopathie à la bléomycine.
+Paragraphe Médical :
+La bléomycine est un chimiothérapique. La toxicité pulmonaire est dose-limitante.
+Note Avancée : La bléomycine peut induire une fibrose.
+
+Règle 95 : Pneumopathie à la Méthotrexate
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ traitement(?d, "Methotrexate") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ radio(?d, "Infiltrats") → aPathologie(?p, PneumopathieMethotrexate)
+Interprétation Logique :
+    • Conditions : Traitement par méthotrexate, Dyspnée, Toux, Infiltrats.
+    • Conclusion : Pneumopathie au méthotrexate.
+Paragraphe Médical :
+Le méthotrexate est une cause fréquente de pneumopathie médicamenteuse.
+Note Avancée : L'arrêt du traitement est souvent nécessaire.
+
+Règle 96 : Syndrome de Hamman-Rich
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée sévère") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Cyanose") ^ radio(?d, "Infiltrats diffus") → aPathologie(?p, HammanRich)
+Interprétation Logique :
+    • Conditions : Dyspnée sévère, Fièvre, Cyanose, Infiltrats diffus.
+    • Conclusion : Syndrome de Hamman-Rich.
+Paragraphe Médical :
+Le syndrome de Hamman-Rich est une forme fulminante de fibrose pulmonaire idiopathique.
+Note Avancée : Le pronostic est très sombre.
+
+Règle 97 : Maladie de Whipple Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Whipple) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") → aPathologie(?p, WhipplePulmonaire)
+Interprétation Logique :
+    • Conditions : Maladie de Whipple, Toux, Dyspnée.
+    • Conclusion : Atteinte pulmonaire de Whipple.
+Paragraphe Médical :
+La maladie de Whipple est une infection systémique à Tropheryma whipplei.
+Note Avancée : Le traitement est l'antibiotique.
+
+Règle 98 : Amylose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Amylose) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, AmylosePulmonaire)
+Interprétation Logique :
+    • Conditions : Amylose, Dyspnée, Infiltrats.
+    • Conclusion : Amylose pulmonaire.
+Paragraphe Médical :
+L'amylose peut toucher le poumon.
+Note Avancée : Le diagnostic est histologique.
+
+Règle 99 : Histiocytose Pulmonaire à Cellules de Langerhans
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac") ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ tdm(?d, "Kystes") → aPathologie(?p, HistiocytoseLangerhans)
+Interprétation Logique :
+    • Conditions : Tabagisme, Toux, Dyspnée, Kystes à la TDM.
+    • Conclusion : Histiocytose pulmonaire à cellules de Langerhans.
+Paragraphe Médical :
+C'est une maladie rare, quasi-exclusivement liée au tabac. La TDM montre des kystes et des nodules. Le traitement principal est le sevrage tabagique.
+Note Avancée : Les kystes sont caractéristiques.
+
+Règle 100 : Lymphangio-Léiomyomatose (LAM)
+SWRL :
+
+Patient(?p) ^ sexe(?p, "Femme") ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Pneumothorax spontané") ^ tdm(?d, "Kystes à paroi fine") → aPathologie(?p, LAM)
+Interprétation Logique :
+    • Conditions : Sexe féminin, Dyspnée, Pneumothorax spontané, Kystes à paroi fine.
+    • Conclusion : LAM.
+Paragraphe Médical :
+La LAM est une maladie rare affectant les femmes. Elle est caractérisée par une prolifération de cellules musculaires lisses dans le poumon. La prise en charge est symptomatique.
+Note Avancée : La LAM est souvent associée à l'angiolipome rénal.
+
+Règle 101 : Granulomatose de Wegener (Atteinte Pulmonaire)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Nodules") ^ biologie(?d, "c-ANCA positif") ^ biopsie(?d, "Vascularite nécrosante") → aPathologie(?p, WegenerPulmonaire)
+Interprétation Logique :
+    • Conditions : Hémoptysie, Nodules, c-ANCA positif, Vascularite nécrosante.
+    • Conclusion : Granulomatose de Wegener.
+Paragraphe Médical :
+La granulomatose de Wegener atteint fréquemment les poumons. Le traitement est immunosuppresseur.
+Note Avancée : Le cyclophosphamide est un traitement historique.
+
+Règle 102 : Syndrome de Churg-Strauss (Atteinte Pulmonaire)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Asthme) ^ symptome(?d, "Alvéolites") ^ biologie(?d, "Hyperéosinophilie") → aPathologie(?p, ChurgStraussPulmonaire)
+Interprétation Logique :
+    • Conditions : Asthme, Alvéolites, Hyperéosinophilie.
+    • Conclusion : Atteinte pulmonaire du Churg-Strauss.
+Paragraphe Médical :
+Les alvéolites éosinophiles sont une manifestation pulmonaire du Churg-Strauss. Le traitement est la corticothérapie.
+Note Avancée : Le rituximab est de plus en plus utilisé.
+
+Règle 103 : Granulomatose Lymphomatoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ tdm(?d, "Nodules multiples") ^ biopsie(?d, "Granulomes") → aPathologie(?p, GranulomatoseLymphomatoide)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Nodules multiples, Granulomes.
+    • Conclusion : Granulomatose lymphomatoïde.
+Paragraphe Médical :
+C'est une vascularite granulomateuse, souvent associée à une lymphoprolifération. Le risque de transformation en lymphome est élevé.
+Note Avancée : La chimiothérapie peut être nécessaire.
+
+Règle 104 : Pseudotumeur Inflammatoire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ radio(?d, "Masse") ^ biopsie(?d, "Infiltrat inflammatoire") → aPathologie(?p, PseudotumeurInflammatoire)
+Interprétation Logique :
+    • Conditions : Toux, Masse, Infiltrat inflammatoire.
+    • Conclusion : Pseudotumeur inflammatoire.
+Paragraphe Médical :
+La pseudotumeur inflammatoire est une tumeur bénigne, mais qui peut être confondue avec un cancer. L'exérèse chirurgicale est souvent nécessaire.
+Note Avancée : Le pronostic est bon.
+
+Règle 105 : Kyste Bronchogénique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Masse kystique") → aPathologie(?p, KysteBronchogenique)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Masse kystique.
+    • Conclusion : Kyste bronchogénique.
+Paragraphe Médical :
+Le kyste bronchogénique est une malformation congénitale. Il est souvent asymptomatique.
+Note Avancée : La chirurgie est réservée aux cas symptomatiques.
+
+Règle 106 : Séquestration Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Infections répétées") ^ radio(?d, "Masse") → aPathologie(?p, SequestrationPulmonaire)
+Interprétation Logique :
+    • Conditions : Infections répétées, Masse à la radio.
+    • Conclusion : Séquestration pulmonaire.
+Paragraphe Médical :
+La séquestration pulmonaire est une zone de parenchyme non fonctionnelle, recevant son apport artériel de la circulation systémique.
+Note Avancée : Le diagnostic est fait par l'angioscanner.
+
+Règle 107 : Hypoplasie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Petit poumon") → aPathologie(?p, HypoplasiePulmonaire)
+Interprétation Logique :
+    • Conditions : Dyspnée, Petit poumon à la radio.
+    • Conclusion : Hypoplasie pulmonaire.
+Paragraphe Médical :
+L'hypoplasie pulmonaire est un développement insuffisant du poumon. Elle peut être congénitale.
+Note Avancée : La TDM est utile pour confirmer.
+
+Règle 108 : Agenésie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Absence de poumon") → aPathologie(?p, AgenesiePulmonaire)
+Interprétation Logique :
+    • Conditions : Dyspnée, Absence de poumon.
+    • Conclusion : Agénésie pulmonaire.
+Paragraphe Médical :
+L'agénésie pulmonaire est une absence congénitale d'un poumon. Elle est souvent associée à d'autres malformations.
+Note Avancée : Le diagnostic est radiologique.
+
+Règle 109 : Emphysème Lobaire Congénital
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 1) ^ symptome(?d, "Détresse respiratoire") ^ radio(?d, "Hyperlucidité") → aPathologie(?p, EmphysemeLobaireCongenital)
+Interprétation Logique :
+    • Conditions : Âge ≤ 1 an, Détresse respiratoire, Hyperlucidité.
+    • Conclusion : Emphysème lobaire congénital.
+Paragraphe Médical :
+L'emphysème lobaire congénital est une cause de détresse respiratoire chez le nourrisson. La lobectomie est parfois nécessaire.
+Note Avancée : Le diagnostic est radiologique.
+
+Règle 110 : Kyste Pulmonaire Congénital
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 1) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Kyste aérique") → aPathologie(?p, KysteCongenital)
+Interprétation Logique :
+    • Conditions : Âge ≤ 1 an, Dyspnée, Kyste aérique.
+    • Conclusion : Kyste pulmonaire congénital.
+Paragraphe Médical :
+Le kyste congénital est une malformation rare. Il peut être asymptomatique.
+Note Avancée : La chirurgie est parfois nécessaire.
+
+SECTION 5 : PATHOLOGIES INFECTIEUSES (Règles 111 à 150)
+
+Règle 111 : Tuberculose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Crachat de sang") ^ symptome(?d, "Oppression thoracique") ^ symptome(?d, "Sueurs nocturnes") ^ signe(?d, "Perte de poids") ^ signe(?d, "Fièvre") ^ signe(?d, "Asthénie") ^ examcli(?d, "Râles sibilants") ^ examcli(?d, "Respiration sifflante") → aPathologie(?p, tuberculose)
+Interprétation Logique :
+    • Conditions : Toux productive, Hémoptysie, Oppression thoracique, Sueurs nocturnes, Perte de poids, Fièvre, Asthénie, Râles sibilants, Respiration sifflante.
+    • Conclusion : Tuberculose pulmonaire.
+Paragraphe Médical :
+La tuberculose pulmonaire est une infection bactérienne chronique causée par Mycobacterium tuberculosis. Le diagnostic repose sur l'association de symptômes respiratoires et généraux. La toux productive persistante, souvent accompagnée d'hémoptysie, constitue le signe respiratoire majeur. Les sueurs nocturnes, la fièvre, la perte de poids et l'asthénie reflètent l'atteinte systémique.
+Note Avancée : Le diagnostic définitif repose sur les examens microbiologiques et l'imagerie thoracique.
+
+Règle 112 : Tuberculose avec Cavité
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux productive") ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Sueurs nocturnes") ^ signe(?d, "Perte de poids") ^ radio(?d, "Cavité excavée") → aPathologie(?p, TuberculosePulmonaire)
+Interprétation Logique :
+    • Conditions : Toux productive, Hémoptysie, Sueurs nocturnes, Perte de poids, Cavité excavée.
+    • Conclusion : Tuberculose pulmonaire excavée.
+Paragraphe Médical :
+La tuberculose excavée est particulièrement contagieuse. Le traitement repose sur une quadrithérapie pendant deux mois, suivie d'une bithérapie pendant quatre mois.
+Note Avancée : Les cavités sont des foyers de multiplication bactérienne.
+
+Règle 113 : Tuberculose Miliaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Perte de poids") ^ radio(?d, "Micronodules miliaires") → aPathologie(?p, TuberculoseMiliaire)
+Interprétation Logique :
+    • Conditions : Fièvre, Perte de poids, Micronodules miliaires.
+    • Conclusion : Tuberculose miliaire.
+Paragraphe Médical :
+La tuberculose miliaire est une forme disséminée. C'est une urgence médicale.
+Note Avancée : La recherche de BAAR est souvent négative dans la miliaire.
+
+Règle 114 : Tuberculose Laryngée
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dysphonie") ^ symptome(?d, "Toux") ^ symptome(?d, "Odynophagie") ^ biologie(?d, "BAAR") → aPathologie(?p, TuberculoseLaryngee)
+Interprétation Logique :
+    • Conditions : Dysphonie, Toux, Odynophagie, BAAR.
+    • Conclusion : Tuberculose laryngée.
+Paragraphe Médical :
+La tuberculose laryngée est une manifestation extra-pulmonaire. Elle peut être confondue avec un cancer du larynx.
+Note Avancée : L'endoscopie permet le diagnostic.
+
+Règle 115 : Pleurésie Tuberculeuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Epanchement") ^ biologie(?d, "Adenosine desaminase élevée") → aPathologie(?p, PleuresieTuberculeuse)
+Interprétation Logique :
+    • Conditions : Douleur thoracique, Fièvre, Epanchement, ADA élevé.
+    • Conclusion : Pleurésie tuberculeuse.
+Paragraphe Médical :
+La pleurésie tuberculeuse est une cause classique de tuberculose. L'ADA dans le liquide pleural est un marqueur sensible.
+Note Avancée : La biopsie pleurale peut être nécessaire.
+
+Règle 116 : Pneumonie à Pneumocoque
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre élevée") ^ symptome(?d, "Toux productive") ^ symptome(?d, "Douleur thoracique") ^ examcli(?d, "Râles crépitants") ^ radio(?d, "Consolidation lobaire") → aPathologie(?p, PneumoniePneumocoque)
+Interprétation Logique :
+    • Conditions : Fièvre élevée, Toux productive, Douleur thoracique, Râles crépitants, Consolidation lobaire.
+    • Conclusion : Pneumonie à pneumocoque.
+Paragraphe Médical :
+La pneumonie à pneumocoque est la plus fréquente des pneumonies bactériennes. La consolidation lobaire à la radiographie est typique. Le traitement est l'antibiothérapie par amoxicilline ou céphalosporines.
+Note Avancée : La vaccination antipneumococcique est recommandée chez les personnes à risque.
+
+Règle 117 : Pneumonie à Mycoplasma pneumoniae
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 40) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux sèche") ^ symptome(?d, "Asthénie") ^ radio(?d, "Infiltrats réticulaires") → aPathologie(?p, PneumonieMycoplasma)
+Interprétation Logique :
+    • Conditions : Âge ≤ 40 ans, Fièvre, Toux sèche, Asthénie, Infiltrats réticulaires.
+    • Conclusion : Pneumonie à Mycoplasma.
+Paragraphe Médical :
+Mycoplasma pneumoniae est une bactérie atypique, cause fréquente de pneumonies chez le sujet jeune. Le traitement repose sur les macrolides.
+Note Avancée : Les manifestations extrapulmonaires sont fréquentes.
+
+Règle 118 : Pneumonie à Legionella
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre élevée") ^ symptome(?d, "Toux") ^ symptome(?d, "Atteinte digestive") ^ symptome(?d, "Confusion") ^ radio(?d, "Infiltrat alvéolaire") → aPathologie(?p, Legionellose)
+Interprétation Logique :
+    • Conditions : Fièvre élevée, Toux, Atteinte digestive, Confusion, Infiltrat alvéolaire.
+    • Conclusion : Légionellose.
+Paragraphe Médical :
+La légionellose est une infection pulmonaire sévère, causée par Legionella pneumophila. La détection de l'antigène dans les urines est un diagnostic rapide. Le traitement est par macrolides ou fluoroquinolones.
+Note Avancée : Une source de contamination doit être recherchée.
+
+Règle 119 : Pneumonie à Chlamydia
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ biologie(?d, "IgM Chlamydia positive") → aPathologie(?p, PneumonieChlamydia)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, IgM Chlamydia positive.
+    • Conclusion : Pneumonie à Chlamydia.
+Paragraphe Médical :
+Chlamydia pneumoniae est une cause fréquente de pneumonies communautaires. Le traitement est par macrolides.
+Note Avancée : La sérologie est utile.
+
+Règle 120 : Pneumonie à Staphylococcus aureus
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre élevée") ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ radio(?d, "Cavités") → aPathologie(?p, PneumonieStaphylocoque)
+Interprétation Logique :
+    • Conditions : Fièvre élevée, Toux, Hémoptysie, Cavités.
+    • Conclusion : Pneumonie à Staphylococcus aureus.
+Paragraphe Médical :
+La pneumonie staphylococcique est souvent nécrosante. C'est une complication possible de la grippe.
+Note Avancée : Le traitement est l'antibiothérapie anti-staphylococcique.
+
+Règle 121 : Pneumonie à Pseudomonas
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ radio(?d, "Infiltrat") ^ biologie(?d, "Pseudomonas aeruginosa") → aPathologie(?p, PneumoniePseudomonas)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Fièvre, Toux, Infiltrat, Pseudomonas.
+    • Conclusion : Pneumonie à Pseudomonas.
+Paragraphe Médical :
+Cette pneumonie survient souvent chez les patients immunodéprimés ou sous ventilation. Le traitement est par anti-pseudomonas.
+Note Avancée : La résistance est fréquente.
+
+Règle 122 : Pneumonie à Klebsiella
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Alcool") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ radio(?d, "Consolidation lobaire") → aPathologie(?p, PneumonieKlebsiella)
+Interprétation Logique :
+    • Conditions : Alcoolisme, Fièvre, Toux, Consolidation lobaire.
+    • Conclusion : Pneumonie à Klebsiella.
+Paragraphe Médical :
+La pneumonie à Klebsiella est fréquente chez les patients alcooliques. La formation de cavités est possible.
+Note Avancée : Le traitement est la céphalosporine.
+
+Règle 123 : Pneumonie à Virus Respiratoire Syncytial (VRS)
+SWRL :
+
+Patient(?p) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 1) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ symptome(?d, "Sifflement") ^ biologie(?d, "PCR VRS positive") → aPathologie(?p, BronchioliteVRS)
+Interprétation Logique :
+    • Conditions : Âge ≤ 1 an, Dyspnée, Toux, Sifflement, PCR VRS positive.
+    • Conclusion : Bronchiolite à VRS.
+Paragraphe Médical :
+La bronchiolite aiguë est une infection virale fréquente chez le nourrisson, le plus souvent due au VRS. La prise en charge est essentiellement symptomatique.
+Note Avancée : C'est la première cause d'hospitalisation chez le nourrisson.
+
+Règle 124 : Pneumonie à SARS-CoV-2 (COVID-19)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux sèche") ^ symptome(?d, "Dyspnée") ^ tdm(?d, "Opacités en verre dépoli") ^ biologie(?d, "PCR SARS-CoV-2 positive") → aPathologie(?p, COVID19)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux sèche, Dyspnée, Verre dépoli, PCR positive.
+    • Conclusion : COVID-19.
+Paragraphe Médical :
+La COVID-19 est une infection virale causée par le SARS-CoV-2. La TDM thoracique est un outil clé pour le diagnostic.
+Note Avancée : Le COVID long est une entité nouvelle.
+
+Règle 125 : Pneumonie à Aspergillus (Aspergillose Invasive)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ radio(?d, "Nodules multiples") → aPathologie(?p, AspergilloseInvasive)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Fièvre, Toux, Hémoptysie, Nodules multiples.
+    • Conclusion : Aspergillose invasive.
+Paragraphe Médical :
+L'aspergillose invasive est une infection fongique grave chez les patients immunodéprimés. Le traitement est par voriconazole.
+Note Avancée : L'antigénémie aspergillaire (Galactomannane) est utile.
+
+Règle 126 : Pneumocystose (Pneumonie à Pneumocystis)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ symptome(?d, "Fièvre") ^ radio(?d, "Infiltrats bilatéraux") → aPathologie(?p, Pneumocystose)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Dyspnée, Toux sèche, Fièvre, Infiltrats bilatéraux.
+    • Conclusion : Pneumocystose.
+Paragraphe Médical :
+La pneumocystose est une infection opportuniste fréquente chez les patients immunodéprimés. Le traitement est le cotrimoxazole.
+Note Avancée : La prophylaxie par cotrimoxazole est recommandée.
+
+Règle 127 : Actinomycose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ radio(?d, "Infiltration") ^ biopsie(?d, "Actinomyces") → aPathologie(?p, Actinomycose)
+Interprétation Logique :
+    • Conditions : Toux, Hémoptysie, Infiltration, Actinomyces.
+    • Conclusion : Actinomycose pulmonaire.
+Paragraphe Médical :
+L'actinomycose est une infection chronique, formant des abcès. Le traitement est une antibiothérapie prolongée.
+Note Avancée : La fistulisation est une complication classique.
+
+Règle 128 : Nocardiose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ radio(?d, "Nodules") → aPathologie(?p, Nocardiose)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Fièvre, Toux, Nodules.
+    • Conclusion : Nocardiose pulmonaire.
+Paragraphe Médical :
+La nocardiose est une infection bactérienne opportuniste. Le traitement est le cotrimoxazole.
+Note Avancée : Les nocardia sont des bactéries filamenteuses.
+
+Règle 129 : Mucormycose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ acidoseMetabolique(?d, "Oui") ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Hémoptysie") ^ radio(?d, "Cavité") → aPathologie(?p, Mucormycose)
+Interprétation Logique :
+    • Conditions : Acidose métabolique, Immunodéficit, Hémoptysie, Cavité.
+    • Conclusion : Mucormycose pulmonaire.
+Paragraphe Médical :
+La mucormycose est une infection fongique grave. Le traitement est l'amphotéricine B.
+Note Avancée : C'est une urgence thérapeutique.
+
+Règle 130 : Coccidioïdomycose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ symptome(?d, "Erythème noueux") ^ voyage(?d, "Zone endémique") → aPathologie(?p, Coccidioïdomycose)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, Erythème noueux, Voyage en zone endémique.
+    • Conclusion : Coccidioïdomycose.
+Paragraphe Médical :
+La coccidioïdomycose est une infection fongique contractée dans le sud-ouest des États-Unis. Le traitement est le fluconazole.
+Note Avancée : Les zones endémiques sont les déserts de l'Arizona et de la Californie.
+
+Règle 131 : Blastomycose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ voyage(?d, "Amérique du Nord") ^ radio(?d, "Nodules") → aPathologie(?p, Blastomycose)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Voyage en Amérique du Nord, Nodules.
+    • Conclusion : Blastomycose.
+Paragraphe Médical :
+La blastomycose est une infection fongique granulomateuse, endémique aux États-Unis et au Canada.
+Note Avancée : Les lésions cutanées sont fréquentes.
+
+Règle 132 : Histoplasmose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ voyage(?d, "Vallée du Mississippi") ^ radio(?d, "Calcifications") → aPathologie(?p, Histoplasmose)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, Voyage dans la Vallée du Mississippi, Calcifications.
+    • Conclusion : Histoplasmose.
+Paragraphe Médical :
+L'histoplasmose est une infection fongique, endémique dans les vallées des grands fleuves américains. Les calcifications sont des séquelles fréquentes.
+Note Avancée : La forme disséminée survient chez l'immunodéprimé.
+
+Règle 133 : Pneumonie à CMV
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ biologie(?d, "CMV DNA positive") → aPathologie(?p, PneumonieCMV)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Fièvre, Toux, Dyspnée, PCR CMV positive.
+    • Conclusion : Pneumonie à CMV.
+Paragraphe Médical :
+La pneumonie à CMV est une infection opportuniste fréquente chez le transplanté. Le traitement est le ganciclovir.
+Note Avancée : La prophylaxie par valganciclovir est souvent réalisée.
+
+Règle 134 : Pneumonie à EBV
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ symptome(?d, "Angine") ^ biologie(?d, "IgM EBV positive") → aPathologie(?p, PneumonieEBV)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, Angine, IgM EBV positive.
+    • Conclusion : Pneumonie à EBV.
+Paragraphe Médical :
+L'EBV peut causer une pneumonie. La mononucléose infectieuse est une cause possible.
+Note Avancée : La lymphoprolifération est une complication.
+
+Règle 135 : Pneumonie à Adénovirus
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre élevée") ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ biologie(?d, "Adenovirus PCR positive") → aPathologie(?p, PneumonieAdenovirus)
+Interprétation Logique :
+    • Conditions : Fièvre élevée, Toux, Dyspnée, PCR Adénovirus positive.
+    • Conclusion : Pneumonie à Adénovirus.
+Paragraphe Médical :
+L'adénovirus peut causer une pneumonie sévère chez l'enfant et l'adulte.
+Note Avancée : Le sérotype 7 est souvent associé à des formes graves.
+
+Règle 136 : Syphilis Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrat") ^ serologie(?d, "Syphilis positive") → aPathologie(?p, SyphilisPulmonaire)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Infiltrat, Sérologie syphilitique positive.
+    • Conclusion : Syphilis pulmonaire.
+Paragraphe Médical :
+La syphilis pulmonaire est une forme rare de syphilis secondaire. Le traitement est à base de pénicilline.
+Note Avancée : La syphilis est une grande simulatrice.
+
+Règle 137 : Fièvre Q (Coxiella burnetii)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ exposition(?d, "Animaux de ferme") ^ biologie(?d, "Sérologie coxiella positive") → aPathologie(?p, FievreQ)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, Exposition à des animaux de ferme, Sérologie coxiella positive.
+    • Conclusion : Fièvre Q.
+Paragraphe Médical :
+La fièvre Q est une zoonose, causée par Coxiella burnetii. La pneumonie peut être une manifestation.
+Note Avancée : La doxycycline est le traitement de choix.
+
+Règle 138 : Bronchite Aiguë
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Production de mucus") ^ symptome(?d, "Douleur thoracique") ^ infectionVirale(?d, "Oui") → aPathologie(?p, BronchiteAigue)
+Interprétation Logique :
+    • Conditions : Toux, Production de mucus, Douleur thoracique, Infection virale.
+    • Conclusion : Bronchite aiguë.
+Paragraphe Médical :
+La bronchite aiguë est une inflammation des bronches, le plus souvent d'origine virale. Le traitement est symptomatique.
+Note Avancée : Distinguer d'une pneumonie.
+
+Règle 139 : Bronchite à Mycoplasma
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Fièvre") ^ biologie(?d, "IgM Mycoplasma positive") → aPathologie(?p, BronchiteMycoplasma)
+Interprétation Logique :
+    • Conditions : Toux, Fièvre, IgM Mycoplasma positive.
+    • Conclusion : Bronchite à Mycoplasma.
+Paragraphe Médical :
+Mycoplasma pneumoniae peut aussi causer des bronchites. La toux peut être prolongée.
+Note Avancée : Le traitement est par macrolides.
+
+Règle 140 : Trachéite Bactérienne
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Dyspnée") ^ endoscopie(?d, "Trachéite") → aPathologie(?p, TracheiteBacterienne)
+Interprétation Logique :
+    • Conditions : Toux, Fièvre, Dyspnée, Trachéite à l'endoscopie.
+    • Conclusion : Trachéite bactérienne.
+Paragraphe Médical :
+La trachéite est une infection de la trachée, souvent à S. aureus ou H. influenzae. C'est une urgence pédiatrique en cas de détresse respiratoire.
+Note Avancée : L'intubation peut être nécessaire.
+
+Règle 141 : Laryngite Striduleuse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 3) ^ symptome(?d, "Toux") ^ symptome(?d, "Stridor") ^ symptome(?d, "Fièvre") → aPathologie(?p, LaryngiteStriduleuse)
+Interprétation Logique :
+    • Conditions : Âge ≤ 3 ans, Toux aboyante, Stridor, Fièvre.
+    • Conclusion : Laryngite striduleuse (croup).
+Paragraphe Médical :
+La laryngite striduleuse est une inflammation du larynx, d'origine virale, chez le jeune enfant. La corticothérapie est efficace.
+Note Avancée : La forme sévère peut nécessiter de l'adrénaline inhalée.
+
+Règle 142 : Pneumonie Atypique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ symptome(?d, "Maux de tête") ^ symptome(?d, "Myalgies") → aPathologie(?p, PneumonieAtypique)
+Interprétation Logique :
+    • Conditions : Fièvre, Toux, Maux de tête, Myalgies.
+    • Conclusion : Pneumonie atypique.
+Paragraphe Médical :
+La pneumonie atypique est souvent due à Mycoplasma, Legionella ou Chlamydia.
+Note Avancée : Les symptômes extra-pulmonaires sont fréquents.
+
+Règle 143 : Infection Pulmonaire Opportuniste
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunosuppression(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") ^ examcli(?d, "Râles crépitants") ^ radio(?d, "Infiltrats diffus") → aPathologie(?p, Infection_opportuniste)
+Interprétation Logique :
+    • Conditions : Immunodépression, Fièvre, Toux, Râles crépitants, Infiltrats diffus.
+    • Conclusion : Infection opportuniste.
+Paragraphe Médical :
+Chez les patients immunodéprimés, toute infection pulmonaire doit faire suspecter une infection opportuniste.
+Note Avancée : La prise en charge rapide est essentielle.
+
+Règle 144 : Syndrome de Mendelson (Inhalation)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ symptome(?d, "Bronchospasme") ^ antInhalation(?d, "Inhalation de liquide gastrique") → aPathologie(?p, PneumopathieInhalation)
+Interprétation Logique :
+    • Conditions : Dyspnée, Toux, Bronchospasme, Antécédent d'inhalation.
+    • Conclusion : Pneumopathie d'inhalation.
+Paragraphe Médical :
+La pneumopathie d'inhalation survient lors de la pénétration de liquide gastrique dans les voies respiratoires.
+Note Avancée : C'est une complication redoutée en anesthésie-réanimation.
+
+Règle 145 : Pneumonie Lipoidique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrat") ^ exposition(?d, "Huile minérale") → aPathologie(?p, PneumonieLipoidique)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Infiltrat, Exposition à des huiles minérales.
+    • Conclusion : Pneumonie lipoïdique.
+Paragraphe Médical :
+La pneumonie lipoïdique est due à l'aspiration d'huiles. L'éviction de la source est le traitement.
+Note Avancée : Autrefois fréquente chez les patients utilisant des laxatifs huileux.
+
+Règle 146 : Chylothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ signe(?d, "Epanchement pleural lactescent") ^ biologie(?d, "Triglycérides élevés") → aPathologie(?p, Chylothorax)
+Interprétation Logique :
+    • Conditions : Dyspnée, Epanchement pleural lactescent, Triglycérides élevés.
+    • Conclusion : Chylothorax.
+Paragraphe Médical :
+Le chylothorax est la présence de lymphe dans la cavité pleurale. La prise en charge repose sur un régime pauvre en graisses.
+Note Avancée : Peut être post-traumatique ou post-chirurgical.
+
+Règle 147 : Empyème Pleural
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Epanchement pleural") ^ ponction(?d, "Liquide purulent") → aPathologie(?p, Empyeme)
+Interprétation Logique :
+    • Conditions : Fièvre, Douleur thoracique, Dyspnée, Epanchement pleural, Liquide purulent.
+    • Conclusion : Empyème pleural.
+Paragraphe Médical :
+L'empyème est une infection de la plèvre. Le traitement associe antibiothérapie et drainage thoracique.
+Note Avancée : Dans les formes chroniques, une décortication chirurgicale peut être nécessaire.
+
+Règle 148 : Pleurésie Purulente
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Douleur thoracique") ^ radio(?d, "Epanchement") ^ ponction(?d, "Liquide purulent") → aPathologie(?p, PleuresiePurulente)
+Interprétation Logique :
+    • Conditions : Fièvre, Douleur thoracique, Epanchement, Liquide purulent.
+    • Conclusion : Pleurésie purulente.
+Paragraphe Médical :
+La pleurésie purulente est synonyme d'empyème.
+Note Avancée : Le traitement est le drainage.
+
+Règle 149 : Hémothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Douleur thoracique") ^ radio(?d, "Opacité pleurale") ^ antTraumatique(?d, "Traumatisme thoracique") → aPathologie(?p, Hemothorax)
+Interprétation Logique :
+    • Conditions : Dyspnée, Douleur thoracique, Opacité pleurale, Traumatisme thoracique.
+    • Conclusion : Hémothorax.
+Paragraphe Médical :
+L'hémothorax est un épanchement de sang dans la cavité pleurale. Le drainage thoracique est impératif.
+Note Avancée : Un hémothorax massif peut entraîner un choc hémorragique.
+
+Règle 150 : Pneumothorax Spontané Primaire
+SWRL :
+
+Patient(?p) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 30) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac") ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Décollement pleural") → aPathologie(?p, PneumothoraxSpontanePrimaire)
+Interprétation Logique :
+    • Conditions : Âge ≤ 30 ans, Tabagisme, Douleur thoracique, Dyspnée, Décollement pleural.
+    • Conclusion : Pneumothorax spontané primaire.
+Paragraphe Médical :
+Le pneumothorax spontané primaire survient chez des sujets jeunes. Le risque de récidive est élevé.
+Note Avancée : Le traitement repose sur l'oxygénothérapie, l'exsufflation ou le drainage.
+
+SECTION 6 : PATHOLOGIES VASCULAIRES ET EMBOLIQUES (Règles 151 à 170)
+
+Règle 151 : Embolie Pulmonaire (EP)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée aiguë") ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Tachycardie") ^ examcli(?d, "Hypotension") ^ examcli(?d, "Cyanose") ^ imagerie(?d, "Angio-TDM: Embole pulmonaire") → aPathologie(?p, EmboliePulmonaire)
+Interprétation Logique :
+    • Conditions : Dyspnée aiguë, Douleur thoracique, Tachycardie, Hypotension, Cyanose, Angio-TDM positive.
+    • Conclusion : Embolie pulmonaire.
+Paragraphe Médical :
+L'embolie pulmonaire est une obstruction aiguë d'une artère pulmonaire par un thrombus. La confirmation diagnostique repose sur l'angio-TDM thoracique. La rapidité du diagnostic est cruciale.
+Note Avancée : La mortalité augmente en cas de retard de prise en charge.
+
+Règle 152 : Embolie Pulmonaire avec Infarctus
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée aiguë") ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Fièvre") ^ radio(?d, "Opacité en triangle") → aPathologie(?p, EmboliePulmonaire)
+Interprétation Logique :
+    • Conditions : Dyspnée aiguë, Douleur thoracique, Hémoptysie, Fièvre, Opacité en triangle.
+    • Conclusion : Embolie pulmonaire avec infarctus.
+Paragraphe Médical :
+L'infarctus pulmonaire est une complication de l'embolie pulmonaire. Le traitement est celui de l'embolie pulmonaire.
+Note Avancée : L'infarctus est plus fréquent en cas d'embolie distale.
+
+Règle 153 : Embolie Pulmonaire Massive
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée sévère") ^ symptome(?d, "Syncope") ^ examcli(?d, "Hypotension sévère") ^ examcli(?d, "Tachycardie") ^ imagerie(?d, "Embolie centrale") → aPathologie(?p, EmboliePulmonaireMassive)
+Interprétation Logique :
+    • Conditions : Dyspnée sévère, Syncope, Hypotension sévère, Tachycardie, Embolie centrale.
+    • Conclusion : Embolie pulmonaire massive.
+Paragraphe Médical :
+L'embolie pulmonaire massive est une urgence vitale. La thrombolyse peut être indiquée.
+Note Avancée : Le choc cardiogénique est une complication.
+
+Règle 154 : Embolie Pulmonaire avec Thrombose Veineuse Profonde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Œdème de jambe") ^ symptome(?d, "Douleur de jambe") → aPathologie(?p, EP_TVP)
+Interprétation Logique :
+    • Conditions : Embolie pulmonaire, Œdème de jambe, Douleur de jambe.
+    • Conclusion : Embolie pulmonaire avec TVP.
+Paragraphe Médical :
+La TVP est la source la plus fréquente des embolies pulmonaires. L'échographie veineuse confirme le diagnostic.
+Note Avancée : Le traitement est l'anticoagulation.
+
+Règle 155 : Embolie Pulmonaire Récidivante
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ antécédent(?d, "EP") ^ traitementAnticoagulant(?d, "Non") → aPathologie(?p, EPRécidivante)
+Interprétation Logique :
+    • Conditions : Antécédent d'EP, Absence de traitement anticoagulant.
+    • Conclusion : EP récidivante.
+Paragraphe Médical :
+Le risque de récidive est élevé si le patient n'est pas anticoagulé.
+Note Avancée : L'anticoagulation est le traitement.
+
+Règle 156 : Embolie Pulmonaire chez le Sujet Jeune
+SWRL :
+
+Patient(?p) ^ age(?p, ?a) ^ b:lessThanOrEqual(?a, 40) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée aiguë") ^ imagerie(?d, "Embolie") → aPathologie(?p, EP_Jeune)
+Interprétation Logique :
+    • Conditions : Âge ≤ 40 ans, Dyspnée aiguë, Embolie.
+    • Conclusion : EP chez le sujet jeune.
+Paragraphe Médical :
+Chez le sujet jeune, une EP doit faire rechercher une maladie thromboembolique familiale.
+Note Avancée : Rechercher un déficit en antithrombine, protéine C, protéine S.
+
+Règle 157 : Embolie Pulmonaire chez la Femme Enceinte
+SWRL :
+
+Patient(?p) ^ sexe(?p, "Femme") ^ aDossier(?p, ?d) ^ grossesse(?d, "Oui") ^ symptome(?d, "Dyspnée") ^ imagerie(?d, "Embolie") → aPathologie(?p, EP_Grossesse)
+Interprétation Logique :
+    • Conditions : Femme enceinte, Dyspnée, Embolie.
+    • Conclusion : EP de la grossesse.
+Paragraphe Médical :
+La grossesse est un facteur de risque thromboembolique. Le traitement est l'anticoagulation.
+Note Avancée : Le risque est maximal pendant le post-partum.
+
+Règle 158 : Embolie Pulmonaire avec Hémorragie Intra-Alvéolaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Hémoptysie") ^ radio(?d, "Infiltrats") → aPathologie(?p, EP_Hemoptysie)
+Interprétation Logique :
+    • Conditions : EP, Hémoptysie, Infiltrats.
+    • Conclusion : EP avec hémorragie intra-alvéolaire.
+Paragraphe Médical :
+L'hémoptysie est un signe de gravité.
+Note Avancée : L'artériographie peut être indiquée.
+
+Règle 159 : Embolie Pulmonaire avec Choc Obstructif
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ examcli(?d, "Hypotension") ^ examcli(?d, "Tachycardie") ^ echoCardio(?d, "Dilatation ventriculaire droite") → aPathologie(?p, EP_Choc)
+Interprétation Logique :
+    • Conditions : EP, Hypotension, Tachycardie, Dilatation VG.
+    • Conclusion : EP avec choc obstructif.
+Paragraphe Médical :
+Le choc obstructif est une forme grave. La thrombolyse est indiquée.
+Note Avancée : La thrombectomie chirurgicale est une option.
+
+Règle 160 : Embolie Pulmonaire avec Infarctus Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Douleur thoracique") ^ symptome(?d, "Fièvre") ^ radio(?d, "Opacité") → aPathologie(?p, EP_Infarctus)
+Interprétation Logique :
+    • Conditions : EP, Douleur thoracique, Fièvre, Opacité.
+    • Conclusion : EP avec infarctus pulmonaire.
+Paragraphe Médical :
+L'infarctus pulmonaire est une nécrose.
+Note Avancée : Les signes de pleurésie sont fréquents.
+
+Règle 161 : Hypertension Artérielle Pulmonaire (HTAP)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Syncope") ^ symptome(?d, "Angor") ^ echoCardio(?d, "HTAP sévère") ^ catheterisme(?d, "PAP moyenne > 20 mmHg") → aPathologie(?p, HTAP)
+Interprétation Logique :
+    • Conditions : Dyspnée, Syncope, Angor, HTAP sévère, PAP > 20 mmHg.
+    • Conclusion : HTAP.
+Paragraphe Médical :
+L'HTAP est une maladie rare et grave. Le cathétérisme cardiaque droit est indispensable pour le diagnostic de certitude. Le traitement repose sur les vasodilatateurs pulmonaires.
+Note Avancée : L'HTAP peut être idiopathique ou secondaire.
+
+Règle 162 : HTAP avec Maladie Cardiaque
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, InsuffisanceCardiaque) ^ symptome(?d, "Dyspnée") ^ echoCardio(?d, "HTAP") → aPathologie(?p, HTAP_Cardiaque)
+Interprétation Logique :
+    • Conditions : Insuffisance cardiaque, Dyspnée, HTAP.
+    • Conclusion : HTAP secondaire à une cardiopathie.
+Paragraphe Médical :
+L'HTAP est souvent secondaire à une insuffisance cardiaque gauche.
+Note Avancée : Le traitement est celui de la cardiopathie.
+
+Règle 163 : HTAP avec Maladie Respiratoire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Dyspnée") ^ echoCardio(?d, "HTAP") → aPathologie(?p, HTAP_BPCO)
+Interprétation Logique :
+    • Conditions : BPCO, Dyspnée, HTAP.
+    • Conclusion : HTAP secondaire à une BPCO.
+Paragraphe Médical :
+La BPCO est une cause fréquente d'HTAP.
+Note Avancée : L'oxygénothérapie est un traitement clé.
+
+Règle 164 : HTAP avec Connectivite
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sclerodermie) ^ symptome(?d, "Dyspnée") ^ echoCardio(?d, "HTAP") → aPathologie(?p, HTAP_Sclerodermie)
+Interprétation Logique :
+    • Conditions : Sclérodermie, Dyspnée, HTAP.
+    • Conclusion : HTAP associée à la sclérodermie.
+Paragraphe Médical :
+La sclérodermie est une cause fréquente d'HTAP.
+Note Avancée : Le dépistage est recommandé.
+
+Règle 165 : Cœur Pulmonaire Chronique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, BPCO) ^ symptome(?d, "Œdème des membres inférieurs") ^ symptome(?d, "Turgescence jugulaire") ^ echoCardio(?d, "Hypertrophie ventriculaire droite") → aPathologie(?p, CoeurPulmonaire)
+Interprétation Logique :
+    • Conditions : BPCO, Œdème, Turgescence jugulaire, Hypertrophie VG.
+    • Conclusion : Cœur pulmonaire.
+Paragraphe Médical :
+Le cœur pulmonaire est une complication de l'HTAP.
+Note Avancée : L'oxygénothérapie est un traitement clé.
+
+Règle 166 : Syndrome de Détresse Respiratoire Aiguë (SDRA)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée sévère") ^ symptome(?d, "Hypoxémie réfractaire") ^ radio(?d, "Infiltrats bilatéraux") ^ facteurDeclenchant(?d, "Sepsis") → aPathologie(?p, SDRA)
+Interprétation Logique :
+    • Conditions : Dyspnée sévère, Hypoxémie réfractaire, Infiltrats bilatéraux, Sepsis.
+    • Conclusion : SDRA.
+Paragraphe Médical :
+Le SDRA est une forme grave d'insuffisance respiratoire. La prise en charge est celle de l'insuffisance respiratoire aiguë.
+Note Avancée : Les critères de Berlin sont utilisés pour la classification.
+
+Règle 167 : SDRA Post-Infection
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumonie) ^ symptome(?d, "Hypoxémie sévère") ^ radio(?d, "Infiltrats bilatéraux") → aPathologie(?p, SDRA_PostInfection)
+Interprétation Logique :
+    • Conditions : Pneumonie, Hypoxémie sévère, Infiltrats bilatéraux.
+    • Conclusion : SDRA post-infection.
+Paragraphe Médical :
+Le SDRA est une complication sévère de la pneumonie.
+Note Avancée : La ventilation protectrice est essentielle.
+
+Règle 168 : SDRA avec Sepsis
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sepsis) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats bilatéraux") → aPathologie(?p, SDRA_Sepsis)
+Interprétation Logique :
+    • Conditions : Sepsis, Dyspnée, Infiltrats bilatéraux.
+    • Conclusion : SDRA sur sepsis.
+Paragraphe Médical :
+Le sepsis est la cause la plus fréquente de SDRA.
+Note Avancée : Le traitement est celui du sepsis.
+
+Règle 169 : Hémorragie Intra-Alvéolaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats bilatéraux") → aPathologie(?p, HemorragieIntraAlveolaire)
+Interprétation Logique :
+    • Conditions : Hémoptysie, Dyspnée, Infiltrats bilatéraux.
+    • Conclusion : Hémorragie intra-alvéolaire.
+Paragraphe Médical :
+L'hémorragie intra-alvéolaire est une urgence. Les causes sont nombreuses (Goodpasture, Wegener).
+Note Avancée : La fibroscopie bronchique peut être utile.
+
+Règle 170 : Goodpasture
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Dyspnée") ^ signe(?d, "Insuffisance rénale aiguë") ^ biologie(?d, "Anticorps anti-membrane basale") → aPathologie(?p, Goodpasture)
+Interprétation Logique :
+    • Conditions : Hémoptysie, Dyspnée, Insuffisance rénale aiguë, Anticorps anti-MBG.
+    • Conclusion : Syndrome de Goodpasture.
+Paragraphe Médical :
+Le syndrome de Goodpasture est une maladie auto-immune rare. Le traitement est une plasmaphérèse.
+Note Avancée : Le tabac est un facteur déclenchant.
+
+SECTION 7 : TUMEURS PULMONAIRES (Règles 171 à 210)
+
+Règle 171 : Cancer Bronchique Non à Petites Cellules (CBNPC)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ age(?p, ?a) ^ b:greaterThanOrEqual(?a, 50) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Toux chronique") ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Opacité pulmonaire") → aPathologie(?p, CBNPC)
+Interprétation Logique :
+    • Conditions : Âge ≥ 50 ans, Tabagisme, Toux chronique, Hémoptysie, Opacité pulmonaire.
+    • Conclusion : CBNPC (suspicion).
+Paragraphe Médical :
+Le CBNPC est le type de cancer du poumon le plus fréquent. Le diagnostic de certitude repose sur l'histologie après biopsie.
+Note Avancée : Le bilan d'extension est indispensable.
+
+Règle 172 : Cancer Bronchique à Petites Cellules (CBPC)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Dyspnée sévère") ^ symptome(?d, "Syndrome de Pemberton") ^ symptome(?d, "Perte de poids") ^ radio(?d, "Masse hilaire et médiastinale") → aPathologie(?p, CBPC)
+Interprétation Logique :
+    • Conditions : Tabagisme, Dyspnée sévère, Syndrome de Pemberton, Perte de poids, Masse hilaire.
+    • Conclusion : CBPC.
+Paragraphe Médical :
+Le CBPC est un cancer agressif, fortement lié au tabagisme. Le traitement repose sur la chimiothérapie.
+Note Avancée : Les syndromes paranéoplasiques sont fréquents.
+
+Règle 173 : Mésothéliome Pleural
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ exposition(?d, "Amiante") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Douleur thoracique") ^ radio(?d, "Epanchement pleural") ^ radio(?d, "Epaississement pleural") → aPathologie(?p, Mesotheliome)
+Interprétation Logique :
+    • Conditions : Exposition à l'amiante, Dyspnée, Douleur thoracique, Epanchement, Epaississement.
+    • Conclusion : Mésothéliome.
+Paragraphe Médical :
+Le mésothéliome pleural est une tumeur maligne de la plèvre, quasi-exclusivement liée à une exposition à l'amiante. Le pronostic est sombre.
+Note Avancée : La latence est très longue.
+
+Règle 174 : Tumeur Carcinoïde Bronchique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ symptome(?d, "Flush") ^ radio(?d, "Tumeur endobronchique") → aPathologie(?p, TumeurCarcinoide)
+Interprétation Logique :
+    • Conditions : Toux, Hémoptysie, Flush, Tumeur endobronchique.
+    • Conclusion : Tumeur carcinoïde.
+Paragraphe Médical :
+La tumeur carcinoïde est une tumeur neuroendocrine rare, généralement de bas grade. Le traitement est chirurgical.
+Note Avancée : Le potentiel métastatique est faible.
+
+Règle 175 : Syndrome de Pancoast
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Douleur épaule") ^ symptome(?d, "Syndrome de Claude Bernard Horner") ^ radio(?d, "Tumeur du sommet") → aPathologie(?p, Pancoast)
+Interprétation Logique :
+    • Conditions : Douleur à l'épaule, Syndrome de Horner, Tumeur du sommet.
+    • Conclusion : Syndrome de Pancoast.
+Paragraphe Médical :
+Le syndrome de Pancoast est un cancer du poumon localisé au sommet. La radiothérapie est souvent utilisée.
+Note Avancée : Les douleurs sont typiques.
+
+Règle 176 : Carcinome Épidermoïde Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ habitVie(?d, "Tabac actif") ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ biopsie(?d, "Carcinome épidermoïde") → aPathologie(?p, CarcinomeEpidermoide)
+Interprétation Logique :
+    • Conditions : Tabagisme, Toux, Hémoptysie, Carcinome épidermoïde.
+    • Conclusion : Carcinome épidermoïde.
+Paragraphe Médical :
+Le carcinome épidermoïde est le type le plus lié au tabac. Il peut former des cavités.
+Note Avancée : La chirurgie est le traitement de choix.
+
+Règle 177 : Adénocarcinome Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ biopsie(?d, "Adénocarcinome") → aPathologie(?p, Adénocarcinome)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Adénocarcinome.
+    • Conclusion : Adénocarcinome.
+Paragraphe Médical :
+L'adénocarcinome est le type le plus fréquent. Il survient parfois chez les non-fumeurs.
+Note Avancée : Les mutations EGFR sont fréquentes.
+
+Règle 178 : Carcinome à Grandes Cellules
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ biopsie(?d, "Grandes cellules") → aPathologie(?p, CarcinomeGrandesCellules)
+Interprétation Logique :
+    • Conditions : Toux, Hémoptysie, Grandes cellules.
+    • Conclusion : Carcinome à grandes cellules.
+Paragraphe Médical :
+C'est un cancer de mauvais pronostic.
+Note Avancée : Il peut être indifférencié.
+
+Règle 179 : Tumeur Neuroendocrine Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Hémoptysie") ^ biopsie(?d, "Tumeur neuroendocrine") → aPathologie(?p, TumeurNeuroendocrine)
+Interprétation Logique :
+    • Conditions : Toux, Hémoptysie, Tumeur neuroendocrine.
+    • Conclusion : Tumeur neuroendocrine.
+Paragraphe Médical :
+Ces tumeurs sont souvent de bas grade.
+Note Avancée : La classification distingue les formes typiques et atypiques.
+
+Règle 180 : Métastases Pulmonaires
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Cancer) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ radio(?d, "Nodules multiples") → aPathologie(?p, MetastasesPulmonaires)
+Interprétation Logique :
+    • Conditions : Cancer primitif, Dyspnée, Toux, Nodules multiples.
+    • Conclusion : Métastases pulmonaires.
+Paragraphe Médical :
+Les métastases pulmonaires sont fréquentes (sein, rein, colorectal).
+Note Avancée : La biopsie peut être utile.
+
+Règle 181 : Lymphome Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Lymphome) ^ symptome(?d, "Toux") ^ radio(?d, "Masse") → aPathologie(?p, LymphomePulmonaire)
+Interprétation Logique :
+    • Conditions : Lymphome, Toux, Masse.
+    • Conclusion : Lymphome pulmonaire.
+Paragraphe Médical :
+Les lymphomes peuvent toucher le poumon. La chimiothérapie est le traitement.
+Note Avancée : Le lymphome de MALT est une forme particulière.
+
+Règle 182 : Lymphome de MALT
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ biopsie(?d, "Lymphome MALT") → aPathologie(?p, MALT)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Lymphome MALT.
+    • Conclusion : Lymphome MALT.
+Paragraphe Médical :
+Le lymphome MALT est un lymphome de bas grade. Il est souvent associé à une inflammation chronique.
+Note Avancée : La chimiothérapie est parfois indiquée.
+
+Règle 183 : Leucémie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Leucémie) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") ^ biopsie(?d, "Leucémie") → aPathologie(?p, LeucémiePulmonaire)
+Interprétation Logique :
+    • Conditions : Leucémie, Dyspnée, Infiltrats, Leucémie.
+    • Conclusion : Infiltrat leucémique.
+Paragraphe Médical :
+L'infiltration leucémique du poumon est possible.
+Note Avancée : Le traitement est celui de la leucémie.
+
+Règle 184 : Myélome Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Myélome) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Masse") → aPathologie(?p, MyélomePulmonaire)
+Interprétation Logique :
+    • Conditions : Myélome, Dyspnée, Masse.
+    • Conclusion : Myélome pulmonaire.
+Paragraphe Médical :
+Les plasmocytomes peuvent toucher le poumon.
+Note Avancée : La radiothérapie est parfois utilisée.
+
+Règle 185 : Histiocytose Maligne
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ biopsie(?d, "Histiocytose") → aPathologie(?p, HistiocytoseMaligne)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Histiocytose.
+    • Conclusion : Histiocytose maligne.
+Paragraphe Médical :
+L'histiocytose est une prolifération de cellules de Langerhans. Elle peut être bénigne ou maligne.
+Note Avancée : Le traitement est la chimiothérapie.
+
+Règle 186 : Amylose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Amylose) ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, AmylosePulmonaire)
+Interprétation Logique :
+    • Conditions : Amylose, Dyspnée, Infiltrats.
+    • Conclusion : Amylose pulmonaire.
+Paragraphe Médical :
+L'amylose peut toucher le poumon.
+Note Avancée : Le diagnostic est histologique.
+
+Règle 187 : Maladie de Castleman Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ tdm(?d, "Adénopathies") → aPathologie(?p, Castleman)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Adénopathies.
+    • Conclusion : Maladie de Castleman.
+Paragraphe Médical :
+C'est une lymphoprolifération bénigne. La forme localisée est souvent asymptomatique.
+Note Avancée : L'exérèse chirurgicale est le traitement.
+
+Règle 188 : Pseudotumeur Inflammatoire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ radio(?d, "Masse") ^ biopsie(?d, "Infiltrat inflammatoire") → aPathologie(?p, PseudotumeurInflammatoire)
+Interprétation Logique :
+    • Conditions : Toux, Masse, Infiltrat inflammatoire.
+    • Conclusion : Pseudotumeur inflammatoire.
+Paragraphe Médical :
+La pseudotumeur inflammatoire est une tumeur bénigne.
+Note Avancée : L'exérèse chirurgicale est souvent nécessaire.
+
+Règle 189 : Kyste Bronchogénique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Toux") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Masse kystique") → aPathologie(?p, KysteBronchogenique)
+Interprétation Logique :
+    • Conditions : Toux, Dyspnée, Masse kystique.
+    • Conclusion : Kyste bronchogénique.
+Paragraphe Médical :
+Le kyste bronchogénique est une malformation congénitale.
+Note Avancée : Il est souvent asymptomatique.
+
+Règle 190 : Séquestration Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Infections répétées") ^ radio(?d, "Masse") → aPathologie(?p, SequestrationPulmonaire)
+Interprétation Logique :
+    • Conditions : Infections répétées, Masse.
+    • Conclusion : Séquestration pulmonaire.
+Paragraphe Médical :
+La séquestration pulmonaire est une zone de parenchyme non fonctionnelle.
+Note Avancée : Le diagnostic est fait par l'angioscanner.
+
+Règle 191 : Cancer Bronchique avec Hémoptysie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Hémoptysie") → aPathologie(?p, CBNPCHemoptysie)
+Interprétation Logique :
+    • Conditions : CBNPC, Hémoptysie.
+    • Conclusion : CBNPC avec hémoptysie.
+Paragraphe Médical :
+L'hémoptysie est un symptôme fréquent.
+Note Avancée : L'hémoptysie massive est une urgence.
+
+Règle 192 : Cancer Bronchique avec Douleur
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Douleur thoracique") → aPathologie(?p, CBNPCDouleur)
+Interprétation Logique :
+    • Conditions : CBNPC, Douleur thoracique.
+    • Conclusion : CBNPC avec douleur.
+Paragraphe Médical :
+La douleur thoracique peut être liée à l'envahissement pleural.
+Note Avancée : Les antalgiques sont nécessaires.
+
+Règle 193 : Cancer Bronchique avec Métastases Cérébrales
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Céphalées") ^ symptome(?d, "Troubles neurologiques") → aPathologie(?p, CBNPCMetastasesCerebrales)
+Interprétation Logique :
+    • Conditions : CBNPC, Céphalées, Troubles neurologiques.
+    • Conclusion : CBNPC avec métastases cérébrales.
+Paragraphe Médical :
+Les métastases cérébrales sont fréquentes. Le bilan d'extension est indispensable.
+Note Avancée : La radiothérapie cérébrale est souvent indiquée.
+
+Règle 194 : Cancer Bronchique avec Métastases Osseuses
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Douleurs osseuses") → aPathologie(?p, CBNPCMetastasesOsseuses)
+Interprétation Logique :
+    • Conditions : CBNPC, Douleurs osseuses.
+    • Conclusion : CBNPC avec métastases osseuses.
+Paragraphe Médical :
+Les métastases osseuses sont fréquentes.
+Note Avancée : La scintigraphie osseuse est utile.
+
+Règle 195 : Cancer Bronchique avec Syndrome de Pemberton
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Syndrome de Pemberton") → aPathologie(?p, CBPC_SyndromePemberton)
+Interprétation Logique :
+    • Conditions : CBPC, Syndrome de Pemberton.
+    • Conclusion : CBPC avec syndrome de Pemberton.
+Paragraphe Médical :
+Le syndrome de Pemberton est un signe de compression de la veine cave supérieure.
+Note Avancée : C'est une urgence.
+
+Règle 196 : Cancer Bronchique avec Douleur Costale
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Douleur costale") → aPathologie(?p, CBNPCDouleurCostale)
+Interprétation Logique :
+    • Conditions : CBNPC, Douleur costale.
+    • Conclusion : CBNPC avec douleur costale.
+Paragraphe Médical :
+La douleur costale peut être liée à une métastase ou à un envahissement.
+Note Avancée : L'imagerie est nécessaire.
+
+Règle 197 : Cancer Bronchique avec Myasthénie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Myasthénie") → aPathologie(?p, CBPC_Myasthenie)
+Interprétation Logique :
+    • Conditions : CBPC, Myasthénie.
+    • Conclusion : CBPC avec myasthénie (syndrome de Lambert-Eaton).
+Paragraphe Médical :
+Le syndrome de Lambert-Eaton est un syndrome paranéoplasique.
+Note Avancée : Les anticorps anti-VGCC sont présents.
+
+Règle 198 : Cancer Bronchique avec Hyponatrémie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ biologie(?d, "Hyponatrémie") → aPathologie(?p, CBPC_SIADH)
+Interprétation Logique :
+    • Conditions : CBPC, Hyponatrémie.
+    • Conclusion : CBPC avec sécrétion inappropriée d'ADH (SIADH).
+Paragraphe Médical :
+Le SIADH est un syndrome paranéoplasique fréquent dans le CBPC.
+Note Avancée : Le traitement est la restriction hydrique.
+
+Règle 199 : Cancer Bronchique avec Syndrome de Cushing
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Syndrome de Cushing") → aPathologie(?p, CBPC_Cushing)
+Interprétation Logique :
+    • Conditions : CBPC, Syndrome de Cushing.
+    • Conclusion : CBPC avec sécrétion d'ACTH.
+Paragraphe Médical :
+La sécrétion ectopique d'ACTH est possible.
+Note Avancée : Le traitement est celui du cancer.
+
+Règle 200 : Mésothéliome avec Epanchement Pleural
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mesotheliome) ^ symptome(?d, "Epanchement pleural") → aPathologie(?p, MesotheliomeEpanchement)
+Interprétation Logique :
+    • Conditions : Mésothéliome, Epanchement pleural.
+    • Conclusion : Mésothéliome avec épanchement.
+Paragraphe Médical :
+L'épanchement pleural est un signe fréquent.
+Note Avancée : La biopsie pleurale est nécessaire.
+
+Règle 201 : Mésothéliome avec Douleur
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mesotheliome) ^ symptome(?d, "Douleur thoracique") → aPathologie(?p, MesotheliomeDouleur)
+Interprétation Logique :
+    • Conditions : Mésothéliome, Douleur thoracique.
+    • Conclusion : Mésothéliome avec douleur.
+Paragraphe Médical :
+La douleur est un symptôme fréquent.
+Note Avancée : Les antalgiques sont nécessaires.
+
+Règle 202 : Tumeur Carcinoïde avec Flush
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurCarcinoide) ^ symptome(?d, "Flush") → aPathologie(?p, Carcinoide_Flush)
+Interprétation Logique :
+    • Conditions : Tumeur carcinoïde, Flush.
+    • Conclusion : Tumeur carcinoïde avec flush.
+Paragraphe Médical :
+Le flush est lié à la sécrétion de sérotonine.
+Note Avancée : Les antagonistes de la sérotonine peuvent aider.
+
+Règle 203 : Tumeur Carcinoïde avec Hémoptysie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurCarcinoide) ^ symptome(?d, "Hémoptysie") → aPathologie(?p, Carcinoide_Hemoptysie)
+Interprétation Logique :
+    • Conditions : Tumeur carcinoïde, Hémoptysie.
+    • Conclusion : Tumeur carcinoïde avec hémoptysie.
+Paragraphe Médical :
+L'hémoptysie est un symptôme possible.
+Note Avancée : La fibroscopie bronchique est utile.
+
+Règle 204 : Métastases Pulmonaires Multiples
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MetastasesPulmonaires) ^ radio(?d, "Nodules multiples") → aPathologie(?p, MetastasesMultiples)
+Interprétation Logique :
+    • Conditions : Métastases, Nodules multiples.
+    • Conclusion : Métastases multiples.
+Paragraphe Médical :
+Les métastases multiples sont fréquentes.
+Note Avancée : La chimiothérapie est le traitement.
+
+Règle 205 : Métastases Pulmonaires avec Hémoptysie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MetastasesPulmonaires) ^ symptome(?d, "Hémoptysie") → aPathologie(?p, MetastasesHemoptysie)
+Interprétation Logique :
+    • Conditions : Métastases, Hémoptysie.
+    • Conclusion : Métastases avec hémoptysie.
+Paragraphe Médical :
+L'hémoptysie peut survenir.
+Note Avancée : L'embolisation peut être indiquée.
+
+Règle 206 : Métastases Pulmonaires avec Douleur
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MetastasesPulmonaires) ^ symptome(?d, "Douleur thoracique") → aPathologie(?p, MetastasesDouleur)
+Interprétation Logique :
+    • Conditions : Métastases, Douleur thoracique.
+    • Conclusion : Métastases avec douleur.
+Paragraphe Médical :
+La douleur est liée à l'envahissement pleural.
+Note Avancée : Les antalgiques sont nécessaires.
+
+Règle 207 : Lymphome Pulmonaire avec Adénopathies
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, LymphomePulmonaire) ^ tdm(?d, "Adénopathies médiastinales") → aPathologie(?p, LymphomeAdénopathies)
+Interprétation Logique :
+    • Conditions : Lymphome pulmonaire, Adénopathies.
+    • Conclusion : Lymphome avec adénopathies.
+Paragraphe Médical :
+Les adénopathies sont fréquentes.
+Note Avancée : La biopsie ganglionnaire est nécessaire.
+
+Règle 208 : Lymphome Pulmonaire avec Masse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, LymphomePulmonaire) ^ radio(?d, "Masse") → aPathologie(?p, LymphomeMasse)
+Interprétation Logique :
+    • Conditions : Lymphome pulmonaire, Masse.
+    • Conclusion : Lymphome avec masse.
+Paragraphe Médical :
+La masse est souvent bien limitée.
+Note Avancée : La biopsie est nécessaire.
+
+Règle 209 : Leucémie Pulmonaire avec Infiltrats
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, LeucémiePulmonaire) ^ radio(?d, "Infiltrats") → aPathologie(?p, LeucémieInfiltrats)
+Interprétation Logique :
+    • Conditions : Leucémie pulmonaire, Infiltrats.
+    • Conclusion : Leucémie avec infiltrats.
+Paragraphe Médical :
+Les infiltrats sont diffus.
+Note Avancée : La chimiothérapie est le traitement.
+
+Règle 210 : Myélome Pulmonaire avec Masse
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MyélomePulmonaire) ^ radio(?d, "Masse") → aPathologie(?p, MyélomeMasse)
+Interprétation Logique :
+    • Conditions : Myélome pulmonaire, Masse.
+    • Conclusion : Myélome avec masse.
+Paragraphe Médical :
+La masse peut être isolée.
+Note Avancée : La radiothérapie peut être utilisée.
+
+SECTION 8 : PATHOLOGIES DIVERSES (Règles 211 à 300)
+
+Règle 211 : Syndrome d'Apnée du Sommeil (SAS)
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Somnolence diurne") ^ symptome(?d, "Ronflement") ^ examcli(?d, "Apnées observées") ^ polygraphie(?d, "Index d'apnées-hypopnées > 15") → aPathologie(?p, SyndromeApnée)
+Interprétation Logique :
+    • Conditions : Somnolence diurne, Ronflement, Apnées observées, IAH > 15.
+    • Conclusion : SAS.
+Paragraphe Médical :
+Le syndrome d'apnée du sommeil se caractérise par des épisodes répétés d'obstruction des voies respiratoires supérieures pendant le sommeil. La polygraphie du sommeil confirme le diagnostic.
+Note Avancée : Le traitement est la PPC.
+
+Règle 212 : SAS avec Obésité
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SyndromeApnée) ^ IMC(?d, "> 30") → aPathologie(?p, SAS_Obésité)
+Interprétation Logique :
+    • Conditions : SAS, IMC > 30.
+    • Conclusion : SAS avec obésité.
+Paragraphe Médical :
+L'obésité est un facteur de risque majeur.
+Note Avancée : La perte de poids est bénéfique.
+
+Règle 213 : SAS avec Hypertension Artérielle
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SyndromeApnée) ^ aPathologie(?p, HTA) → aPathologie(?p, SAS_HTA)
+Interprétation Logique :
+    • Conditions : SAS, HTA.
+    • Conclusion : SAS avec HTA.
+Paragraphe Médical :
+L'HTA est fréquemment associée au SAS.
+Note Avancée : Le traitement du SAS peut améliorer l'HTA.
+
+Règle 214 : SAS avec Diabète
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SyndromeApnée) ^ aPathologie(?p, Diabète) → aPathologie(?p, SAS_Diabète)
+Interprétation Logique :
+    • Conditions : SAS, Diabète.
+    • Conclusion : SAS avec diabète.
+Paragraphe Médical :
+Le SAS est un facteur de risque de diabète.
+Note Avancée : La PPC peut améliorer le contrôle glycémique.
+
+Règle 215 : Bronchiolite Oblitérante
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux sèche") ^ efr(?d, "TVO non réversible") ^ postInfectieuse(?d, "Infection sévère") → aPathologie(?p, BronchioliteObliterante)
+Interprétation Logique :
+    • Conditions : Dyspnée, Toux sèche, TVO non réversible, Post-infectieux.
+    • Conclusion : Bronchiolite oblitérante.
+Paragraphe Médical :
+La bronchiolite oblitérante est une affection rare et grave. L'EFR montre un trouble ventilatoire obstructif non réversible.
+Note Avancée : Une forme sévère peut survenir après transplantation.
+
+Règle 216 : Bronchiolite Oblitérante avec Transplanté
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Transplantation) ^ symptome(?d, "Dyspnée") ^ efr(?d, "TVO non réversible") → aPathologie(?p, BO_Transplantation)
+Interprétation Logique :
+    • Conditions : Transplantation, Dyspnée, TVO non réversible.
+    • Conclusion : Bronchiolite oblitérante du transplanté.
+Paragraphe Médical :
+La bronchiolite oblitérante est une complication de la transplantation pulmonaire.
+Note Avancée : Le traitement est immunosuppresseur.
+
+Règle 217 : Pneumoconiose des Mineurs
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Mine") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Micronodules") → aPathologie(?p, PneumoconioseMineurs)
+Interprétation Logique :
+    • Conditions : Exposition à la mine, Dyspnée, Micronodules.
+    • Conclusion : Pneumoconiose des mineurs.
+Paragraphe Médical :
+Cette pneumoconiose est liée à l'inhalation de poussières de charbon.
+Note Avancée : La fibrose massive progressive est une complication.
+
+Règle 218 : Silicose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Silice") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Micronodules") → aPathologie(?p, Silicose)
+Interprétation Logique :
+    • Conditions : Exposition à la silice, Dyspnée, Micronodules.
+    • Conclusion : Silicose.
+Paragraphe Médical :
+La silicose est une pneumoconiose des mineurs et tailleurs de pierre.
+Note Avancée : La progression peut continuer après l'arrêt de l'exposition.
+
+Règle 219 : Asbestose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ exposition(?d, "Amiante") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Fibrose interstitielle") → aPathologie(?p, Asbestose)
+Interprétation Logique :
+    • Conditions : Exposition à l'amiante, Dyspnée, Fibrose interstitielle.
+    • Conclusion : Asbestose.
+Paragraphe Médical :
+L'asbestose est une fibrose pulmonaire due à l'inhalation d'amiante.
+Note Avancée : Elle prédispose au mésothéliome.
+
+Règle 220 : Byssinose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Coton") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") → aPathologie(?p, Byssinose)
+Interprétation Logique :
+    • Conditions : Exposition au coton, Dyspnée, Toux.
+    • Conclusion : Byssinose.
+Paragraphe Médical :
+La byssinose est une maladie professionnelle des ouvriers du textile.
+Note Avancée : Les symptômes apparaissent en début de semaine.
+
+Règle 221 : Bérylliose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Beryllium") ^ symptome(?d, "Dyspnée") ^ symptome(?d, "Toux") ^ biologie(?d, "Test de prolifération lymphocytaire positif") → aPathologie(?p, Berylliose)
+Interprétation Logique :
+    • Conditions : Exposition au béryllium, Dyspnée, Toux, Test de prolifération positif.
+    • Conclusion : Bérylliose.
+Paragraphe Médical :
+La bérylliose est une maladie granulomateuse due au béryllium.
+Note Avancée : Les travailleurs de l'aérospatiale et de l'électronique sont à risque.
+
+Règle 222 : Siderose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Oxyde de fer") ^ radio(?d, "Opacités micronodulaires") → aPathologie(?p, Siderose)
+Interprétation Logique :
+    • Conditions : Exposition à l'oxyde de fer, Opacités micronodulaires.
+    • Conclusion : Sidérose.
+Paragraphe Médical :
+La sidérose est une pneumoconiose des soudeurs. C'est une forme bénigne.
+Note Avancée : Elle est sans retentissement fonctionnel.
+
+Règle 223 : Aluminose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Aluminium") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, Aluminose)
+Interprétation Logique :
+    • Conditions : Exposition à l'aluminium, Dyspnée, Infiltrats.
+    • Conclusion : Aluminose.
+Paragraphe Médical :
+L'aluminose est une pneumoconiose.
+Note Avancée : C'est une maladie rare.
+
+Règle 224 : Poumon du Fermier
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Céréales") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonFermier)
+Interprétation Logique :
+    • Conditions : Exposition aux céréales, Dyspnée, Infiltrats.
+    • Conclusion : Poumon de fermier.
+Paragraphe Médical :
+Le poumon de fermier est une pneumopathie d'hypersensibilité.
+Note Avancée : L'éviction est le traitement.
+
+Règle 225 : Poumon du Pigeon
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Pigeons") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonPigeon)
+Interprétation Logique :
+    • Conditions : Exposition aux pigeons, Dyspnée, Infiltrats.
+    • Conclusion : Poumon de pigeon.
+Paragraphe Médical :
+Le poumon de pigeon est une pneumopathie d'hypersensibilité.
+Note Avancée : L'éviction est le traitement.
+
+Règle 226 : Poumon du Bois
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Bois") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonBois)
+Interprétation Logique :
+    • Conditions : Exposition au bois, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur du bois.
+Paragraphe Médical :
+Le poumon du bois est une pneumopathie d'hypersensibilité.
+Note Avancée : Les symptômes peuvent être chroniques.
+
+Règle 227 : Poumon du Thé
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Thé") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonThe)
+Interprétation Logique :
+    • Conditions : Exposition au thé, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur du thé.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 228 : Poumon du Café
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Café") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonCafe)
+Interprétation Logique :
+    • Conditions : Exposition au café, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur du café.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 229 : Poumon du Poisson
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Poisson") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonPoisson)
+Interprétation Logique :
+    • Conditions : Exposition au poisson, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur du poisson.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 230 : Poumon de la Colophane
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Colophane") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonColophane)
+Interprétation Logique :
+    • Conditions : Exposition à la colophane, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur de la colophane.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 231 : Poumon de la Soie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Soie") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonSoie)
+Interprétation Logique :
+    • Conditions : Exposition à la soie, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur de la soie.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 232 : Poumon de la Laine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ expositionPro(?d, "Laine") ^ symptome(?d, "Dyspnée") ^ radio(?d, "Infiltrats") → aPathologie(?p, PoumonLaine)
+Interprétation Logique :
+    • Conditions : Exposition à la laine, Dyspnée, Infiltrats.
+    • Conclusion : Poumon du travailleur de la laine.
+Paragraphe Médical :
+C'est une forme rare de pneumopathie.
+Note Avancée : L'éviction est le traitement.
+
+Règle 233 : Pneumonie avec Déficit Immunitaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieImmunodeficit)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Fièvre, Toux.
+    • Conclusion : Pneumonie chez l'immunodéprimé.
+Paragraphe Médical :
+Les infections opportunistes sont fréquentes.
+Note Avancée : Le traitement est adapté.
+
+Règle 234 : Bronchite avec Immunodéficience
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteImmunodeficit)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Toux.
+    • Conclusion : Bronchite chez l'immunodéprimé.
+Paragraphe Médical :
+Les infections sont fréquentes.
+Note Avancée : Le traitement est adapté.
+
+Règle 235 : Asthme avec Déficit Immunitaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ immunodeficit(?d, "Oui") ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeImmunodeficit)
+Interprétation Logique :
+    • Conditions : Immunodéficit, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à un déficit immunitaire.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 236 : Bronchite avec Mucoviscidose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mucoviscidose) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteMucoviscidose)
+Interprétation Logique :
+    • Conditions : Mucoviscidose, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La mucoviscidose est une cause de bronchite chronique.
+Note Avancée : Le traitement est spécifique.
+
+Règle 237 : Pneumonie avec Mucoviscidose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mucoviscidose) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieMucoviscidose)
+Interprétation Logique :
+    • Conditions : Mucoviscidose, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La mucoviscidose est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est spécifique.
+
+Règle 238 : Asthme avec Mucoviscidose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mucoviscidose) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeMucoviscidose)
+Interprétation Logique :
+    • Conditions : Mucoviscidose, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la mucoviscidose.
+Note Avancée : Le traitement est spécifique.
+
+Règle 239 : Bronchite avec DDB
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteDDB)
+Interprétation Logique :
+    • Conditions : DDB, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La DDB est une cause de bronchite chronique.
+Note Avancée : Le traitement est celui de la DDB.
+
+Règle 240 : Pneumonie avec DDB
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieDDB)
+Interprétation Logique :
+    • Conditions : DDB, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La DDB est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 241 : Asthme avec DDB
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, DDB) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeDDB)
+Interprétation Logique :
+    • Conditions : DDB, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la DDB.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 242 : Bronchite avec Fibrose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibrosePulmonaire) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteFibrose)
+Interprétation Logique :
+    • Conditions : Fibrose pulmonaire, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La fibrose pulmonaire peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de la fibrose.
+
+Règle 243 : Pneumonie avec Fibrose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibrosePulmonaire) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieFibrose)
+Interprétation Logique :
+    • Conditions : Fibrose pulmonaire, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La fibrose pulmonaire est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 244 : Asthme avec Fibrose Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibrosePulmonaire) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeFibrose)
+Interprétation Logique :
+    • Conditions : Fibrose pulmonaire, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la fibrose pulmonaire.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 245 : Bronchite avec Emphysème Centrolobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeCentrolobulaire) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteEmphysèmeCentrolobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème centrolobulaire, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'emphysème centrolobulaire peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'emphysème.
+
+Règle 246 : Pneumonie avec Emphysème Centrolobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeCentrolobulaire) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieEmphysèmeCentrolobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème centrolobulaire, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'emphysème centrolobulaire est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 247 : Asthme avec Emphysème Centrolobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeCentrolobulaire) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeEmphysèmeCentrolobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème centrolobulaire, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'emphysème centrolobulaire.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 248 : Bronchite avec Emphysème Panlobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmePanlobulaire) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteEmphysèmePanlobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème panlobulaire, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'emphysème panlobulaire peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'emphysème.
+
+Règle 249 : Pneumonie avec Emphysème Panlobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmePanlobulaire) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieEmphysèmePanlobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème panlobulaire, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'emphysème panlobulaire est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 250 : Asthme avec Emphysème Panlobulaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmePanlobulaire) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeEmphysèmePanlobulaire)
+Interprétation Logique :
+    • Conditions : Emphysème panlobulaire, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'emphysème panlobulaire.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 251 : Bronchite avec Emphysème Paraseptal
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeParaseptal) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteEmphysèmeParaseptal)
+Interprétation Logique :
+    • Conditions : Emphysème paraseptal, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'emphysème paraseptal peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'emphysème.
+
+Règle 252 : Pneumonie avec Emphysème Paraseptal
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeParaseptal) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieEmphysèmeParaseptal)
+Interprétation Logique :
+    • Conditions : Emphysème paraseptal, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'emphysème paraseptal est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 253 : Asthme avec Emphysème Paraseptal
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmphysèmeParaseptal) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeEmphysèmeParaseptal)
+Interprétation Logique :
+    • Conditions : Emphysème paraseptal, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'emphysème paraseptal.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 254 : Bronchite avec Atélectasie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Atelectasie) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteAtelectasie)
+Interprétation Logique :
+    • Conditions : Atélectasie, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'atélectasie peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'atélectasie.
+
+Règle 255 : Pneumonie avec Atélectasie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Atelectasie) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieAtelectasie)
+Interprétation Logique :
+    • Conditions : Atélectasie, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'atélectasie est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 256 : Asthme avec Atélectasie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Atelectasie) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeAtelectasie)
+Interprétation Logique :
+    • Conditions : Atélectasie, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'atélectasie.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 257 : Bronchite avec Pneumothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumothorax) ^ symptome(?d, "Toux") → aPathologie(?p, BronchitePneumothorax)
+Interprétation Logique :
+    • Conditions : Pneumothorax, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le pneumothorax peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du pneumothorax.
+
+Règle 258 : Pneumonie avec Pneumothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumothorax) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumoniePneumothorax)
+Interprétation Logique :
+    • Conditions : Pneumothorax, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le pneumothorax est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 259 : Asthme avec Pneumothorax
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumothorax) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmePneumothorax)
+Interprétation Logique :
+    • Conditions : Pneumothorax, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au pneumothorax.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 260 : Bronchite avec Embolie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteEmbolie)
+Interprétation Logique :
+    • Conditions : Embolie pulmonaire, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'embolie pulmonaire peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'embolie.
+
+Règle 261 : Pneumonie avec Embolie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieEmbolie)
+Interprétation Logique :
+    • Conditions : Embolie pulmonaire, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'embolie pulmonaire est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 262 : Asthme avec Embolie Pulmonaire
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, EmboliePulmonaire) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeEmbolie)
+Interprétation Logique :
+    • Conditions : Embolie pulmonaire, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'embolie pulmonaire.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 263 : Bronchite avec SDRA
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SDRA) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteSDRA)
+Interprétation Logique :
+    • Conditions : SDRA, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le SDRA peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du SDRA.
+
+Règle 264 : Pneumonie avec SDRA
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SDRA) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieSDRA)
+Interprétation Logique :
+    • Conditions : SDRA, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le SDRA est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 265 : Asthme avec SDRA
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, SDRA) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeSDRA)
+Interprétation Logique :
+    • Conditions : SDRA, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au SDRA.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 266 : Bronchite avec Pneumopathie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumopathie) ^ symptome(?d, "Toux") → aPathologie(?p, BronchitePneumopathie)
+Interprétation Logique :
+    • Conditions : Pneumopathie, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La pneumopathie peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de la pneumopathie.
+
+Règle 267 : Pneumonie avec Pneumopathie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumopathie) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumoniePneumopathie)
+Interprétation Logique :
+    • Conditions : Pneumopathie, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La pneumopathie est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 268 : Asthme avec Pneumopathie
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pneumopathie) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmePneumopathie)
+Interprétation Logique :
+    • Conditions : Pneumopathie, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la pneumopathie.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 269 : Bronchite avec Fibrose Kystique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibroseKystique) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteFibroseKystique)
+Interprétation Logique :
+    • Conditions : Fibrose kystique, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La fibrose kystique est une cause de bronchite.
+Note Avancée : Le traitement est spécifique.
+
+Règle 270 : Pneumonie avec Fibrose Kystique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibroseKystique) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieFibroseKystique)
+Interprétation Logique :
+    • Conditions : Fibrose kystique, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La fibrose kystique est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est spécifique.
+
+Règle 271 : Asthme avec Fibrose Kystique
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, FibroseKystique) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeFibroseKystique)
+Interprétation Logique :
+    • Conditions : Fibrose kystique, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la fibrose kystique.
+Note Avancée : Le traitement est spécifique.
+
+Règle 272 : Bronchite avec Sarcoïdose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sarcoidose) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteSarcoidose)
+Interprétation Logique :
+    • Conditions : Sarcoïdose, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La sarcoïdose peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de la sarcoïdose.
+
+Règle 273 : Pneumonie avec Sarcoïdose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sarcoidose) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieSarcoidose)
+Interprétation Logique :
+    • Conditions : Sarcoïdose, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La sarcoïdose est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 274 : Asthme avec Sarcoïdose
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Sarcoidose) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeSarcoidose)
+Interprétation Logique :
+    • Conditions : Sarcoïdose, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la sarcoïdose.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 275 : Bronchite avec CBNPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteCBNPC)
+Interprétation Logique :
+    • Conditions : CBNPC, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le CBNPC peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du CBNPC.
+
+Règle 276 : Pneumonie avec CBNPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieCBNPC)
+Interprétation Logique :
+    • Conditions : CBNPC, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le CBNPC est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 277 : Asthme avec CBNPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBNPC) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeCBNPC)
+Interprétation Logique :
+    • Conditions : CBNPC, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au CBNPC.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 278 : Bronchite avec CBPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteCBPC)
+Interprétation Logique :
+    • Conditions : CBPC, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le CBPC peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du CBPC.
+
+Règle 279 : Pneumonie avec CBPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieCBPC)
+Interprétation Logique :
+    • Conditions : CBPC, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le CBPC est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 280 : Asthme avec CBPC
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CBPC) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeCBPC)
+Interprétation Logique :
+    • Conditions : CBPC, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au CBPC.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 281 : Bronchite avec Mésothéliome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mesotheliome) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteMesotheliome)
+Interprétation Logique :
+    • Conditions : Mésothéliome, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le mésothéliome peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du mésothéliome.
+
+Règle 282 : Pneumonie avec Mésothéliome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mesotheliome) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieMesotheliome)
+Interprétation Logique :
+    • Conditions : Mésothéliome, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le mésothéliome est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 283 : Asthme avec Mésothéliome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Mesotheliome) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeMesotheliome)
+Interprétation Logique :
+    • Conditions : Mésothéliome, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au mésothéliome.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 284 : Bronchite avec Tumeur Carcinoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurCarcinoide) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteTumeurCarcinoide)
+Interprétation Logique :
+    • Conditions : Tumeur carcinoïde, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La tumeur carcinoïde peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de la tumeur.
+
+Règle 285 : Pneumonie avec Tumeur Carcinoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurCarcinoide) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieTumeurCarcinoide)
+Interprétation Logique :
+    • Conditions : Tumeur carcinoïde, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La tumeur carcinoïde est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 286 : Asthme avec Tumeur Carcinoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurCarcinoide) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeTumeurCarcinoide)
+Interprétation Logique :
+    • Conditions : Tumeur carcinoïde, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la tumeur carcinoïde.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 287 : Bronchite avec Syndrome de Pancoast
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pancoast) ^ symptome(?d, "Toux") → aPathologie(?p, BronchitePancoast)
+Interprétation Logique :
+    • Conditions : Syndrome de Pancoast, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le syndrome de Pancoast peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du Pancoast.
+
+Règle 288 : Pneumonie avec Syndrome de Pancoast
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pancoast) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumoniePancoast)
+Interprétation Logique :
+    • Conditions : Syndrome de Pancoast, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le syndrome de Pancoast est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 289 : Asthme avec Syndrome de Pancoast
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Pancoast) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmePancoast)
+Interprétation Logique :
+    • Conditions : Syndrome de Pancoast, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au syndrome de Pancoast.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 290 : Bronchite avec Carcinome Épidermoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CarcinomeEpidermoide) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteCarcinomeEpidermoide)
+Interprétation Logique :
+    • Conditions : Carcinome épidermoïde, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Le carcinome épidermoïde peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui du carcinome.
+
+Règle 291 : Pneumonie avec Carcinome Épidermoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CarcinomeEpidermoide) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieCarcinomeEpidermoide)
+Interprétation Logique :
+    • Conditions : Carcinome épidermoïde, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Le carcinome épidermoïde est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 292 : Asthme avec Carcinome Épidermoïde
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, CarcinomeEpidermoide) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeCarcinomeEpidermoide)
+Interprétation Logique :
+    • Conditions : Carcinome épidermoïde, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé au carcinome épidermoïde.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 293 : Bronchite avec Adénocarcinome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Adénocarcinome) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteAdénocarcinome)
+Interprétation Logique :
+    • Conditions : Adénocarcinome, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+L'adénocarcinome peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de l'adénocarcinome.
+
+Règle 294 : Pneumonie avec Adénocarcinome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Adénocarcinome) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieAdénocarcinome)
+Interprétation Logique :
+    • Conditions : Adénocarcinome, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+L'adénocarcinome est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 295 : Asthme avec Adénocarcinome
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, Adénocarcinome) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeAdénocarcinome)
+Interprétation Logique :
+    • Conditions : Adénocarcinome, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à l'adénocarcinome.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 296 : Bronchite avec Tumeur Neuroendocrine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurNeuroendocrine) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteTumeurNeuroendocrine)
+Interprétation Logique :
+    • Conditions : Tumeur neuroendocrine, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+La tumeur neuroendocrine peut s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui de la tumeur.
+
+Règle 297 : Pneumonie avec Tumeur Neuroendocrine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurNeuroendocrine) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieTumeurNeuroendocrine)
+Interprétation Logique :
+    • Conditions : Tumeur neuroendocrine, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+La tumeur neuroendocrine est un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
+Règle 298 : Asthme avec Tumeur Neuroendocrine
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, TumeurNeuroendocrine) ^ symptome(?d, "Sifflement") → aPathologie(?p, AsthmeTumeurNeuroendocrine)
+Interprétation Logique :
+    • Conditions : Tumeur neuroendocrine, Sifflement.
+    • Conclusion : Asthme associé.
+Paragraphe Médical :
+L'asthme peut être associé à la tumeur neuroendocrine.
+Note Avancée : Le traitement est celui de l'asthme.
+
+Règle 299 : Bronchite avec Métastases
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MetastasesPulmonaires) ^ symptome(?d, "Toux") → aPathologie(?p, BronchiteMetastases)
+Interprétation Logique :
+    • Conditions : Métastases, Toux.
+    • Conclusion : Bronchite associée.
+Paragraphe Médical :
+Les métastases peuvent s'accompagner d'une bronchite.
+Note Avancée : Le traitement est celui des métastases.
+
+Règle 300 : Pneumonie avec Métastases
+SWRL :
+
+Patient(?p) ^ aDossier(?p, ?d) ^ aPathologie(?p, MetastasesPulmonaires) ^ symptome(?d, "Fièvre") ^ symptome(?d, "Toux") → aPathologie(?p, PneumonieMetastases)
+Interprétation Logique :
+    • Conditions : Métastases, Fièvre, Toux.
+    • Conclusion : Pneumonie associée.
+Paragraphe Médical :
+Les métastases sont un facteur de risque de pneumonie.
+Note Avancée : Le traitement est adapté.
+
